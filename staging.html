@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sixty World work app</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 1. Tokens. Values copied from frappe-ui (tailwind/tokens). In the React app these come from
+   @rtcamp/frappe-ui-react/theme, so do not port this block. ---------- */
+:root{
+  color-scheme:light;
+  --surface:#fff; --sidebar:oklch(.979 0 0); --g1:oklch(.979 0 0); --g2:oklch(.964 0 0); --g3:oklch(.946 0 0); --g4:oklch(.913 0 0);
+  --line:oklch(.946 0 0); --line2:oklch(.913 0 0); --line3:oklch(.83 0 0);
+  --ink:oklch(.205 0 0); --ink7:oklch(.341 0 0); --ink6:oklch(.439 0 0); --ink5:oklch(.52 0 0); --ink4:oklch(.683 0 0);
+  --solid:oklch(.53 .17 252.3); --solid-h:oklch(.47 .15 253); --on-solid:#fff;
+  --violet:oklch(.47 .17 287); --violet-b:oklch(.943 .031 297.7); --orange:oklch(.52 .16 40); --orange-b:oklch(.95 .032 57);
+  --teal:oklch(.47 .09 190); --teal-b:oklch(.95 .035 190); --pink:oklch(.5 .18 350); --pink-b:oklch(.95 .028 350); --cyan:oklch(.48 .1 225); --cyan-b:oklch(.95 .03 220);
+  --f-red:oklch(.62 .2 26); --f-amber:oklch(.77 .14 76); --f-green:oklch(.67 .124 159); --f-blue:oklch(.64 .17 251); --f-violet:oklch(.6 .19 288); --f-orange:oklch(.69 .16 50);
+  --red:oklch(.497 .185 27.335); --red-b:oklch(.947 .026 17.626);
+  --amber:oklch(.5 .124 55); --amber-b:oklch(.967 .045 91.733);
+  --green:oklch(.48 .115 156); --green-b:oklch(.965 .03 155.987);
+  --blue:oklch(.5 .16 252.6); --blue-b:oklch(.96 .021 241.348);
+  --ring:#c9c9c9; --shade:#0005;
+  --sh-sm:0 0 1px 0 #0003,0 1px 3px 0 #00000024;
+  --sh-xl:0 0 1px 0 #0003,0 0 10px 2px #0000000a,0 24px 30px -8px #0000001a;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --surface:oklch(.205 0 0); --sidebar:oklch(.225 0 0); --g1:oklch(.239 0 0); --g2:oklch(.281 0 0); --g3:oklch(.341 0 0); --g4:oklch(.379 0 0);
+  --line:oklch(.281 0 0); --line2:oklch(.341 0 0); --line3:oklch(.457 0 0);
+  --ink:oklch(.93 0 0); --ink7:oklch(.82 0 0); --ink6:oklch(.754 0 0); --ink5:oklch(.683 0 0); --ink4:oklch(.58 0 0);
+  --solid:oklch(.53 .17 252.3); --solid-h:oklch(.6 .17 252); --on-solid:#fff;
+  --violet:oklch(.83 .09 293); --violet-b:oklch(.31 .09 286); --orange:oklch(.83 .1 57); --orange-b:oklch(.32 .07 40);
+  --teal:oklch(.84 .08 190); --teal-b:oklch(.31 .05 190); --pink:oklch(.83 .1 350); --pink-b:oklch(.32 .08 350); --cyan:oklch(.84 .08 220); --cyan-b:oklch(.31 .05 225);
+  --red:oklch(.8 .11 19); --red-b:oklch(.31 .08 25);
+  --amber:oklch(.86 .1 84); --amber-b:oklch(.32 .06 60);
+  --green:oklch(.83 .11 155); --green-b:oklch(.3 .05 160);
+  --blue:oklch(.82 .09 245); --blue-b:oklch(.31 .07 252);
+  --ring:#5a5a5a; --shade:#000a; --sh-sm:none; --sh-xl:0 0 0 1px oklch(.341 0 0);
+}
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box;min-width:0;scrollbar-width:thin;scrollbar-color:var(--line3) transparent}
+html,body,#root{height:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:420 14px/1.5 Inter,system-ui,sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:18px;font-weight:600;line-height:1.35}h2{font-size:15px;font-weight:600;line-height:1.35}h3{font-size:14px;font-weight:500}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mut{color:var(--ink5)}.sm{font-size:13px}.num{font-variant-numeric:tabular-nums}.end{text-align:end}.med{font-weight:500}
+.row{display:flex;align-items:center;gap:8px}.wrap{flex-wrap:wrap}.grow{flex:1}.col{display:grid;gap:12px}.trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.late{color:var(--red);font-weight:500}
+/* ---------- 3. Components (frappe-ui names) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:28px;padding:0 8px;border-radius:8px;border:1px solid transparent;white-space:nowrap;flex:none;transition:background .12s,border-color .12s}
+.btn.md{height:32px;padding:0 10px;font-weight:500}.btn.icon{width:28px;padding:0}
+.btn.solid{background:var(--solid);color:var(--on-solid)}.btn.solid:hover{background:var(--solid-h)}
+.btn.subtle{background:var(--g2)}.btn.subtle:hover{background:var(--g3)}
+.btn.outline{border-color:var(--line2);background:var(--surface)}.btn.outline:hover{border-color:var(--line3)}
+.btn.ghost:hover{background:var(--g3)}
+.btn:disabled{background:var(--g2);color:var(--ink4);border-color:transparent;cursor:not-allowed}
+.btn.ghost:disabled{background:none}
+.badge{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:99px;font-size:12px;line-height:1;white-space:nowrap;background:var(--g2);color:var(--ink6)}
+:is(.badge,.tile,.ava).red{background:var(--red-b);color:var(--red)}:is(.badge,.tile,.ava).amber{background:var(--amber-b);color:var(--amber)}:is(.badge,.tile,.ava).green{background:var(--green-b);color:var(--green)}:is(.badge,.tile,.ava).blue{background:var(--blue-b);color:var(--blue)}
+:is(.badge,.tile,.ava).violet{background:var(--violet-b);color:var(--violet)}:is(.badge,.tile,.ava).orange{background:var(--orange-b);color:var(--orange)}:is(.badge,.tile,.ava).teal{background:var(--teal-b);color:var(--teal)}:is(.badge,.tile,.ava).pink{background:var(--pink-b);color:var(--pink)}:is(.badge,.tile,.ava).cyan{background:var(--cyan-b);color:var(--cyan)}
+.tile{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--g3);color:var(--ink6);flex:none}.tile.s{width:20px;height:20px;border-radius:6px}.tile.s svg{width:13px;height:13px}
+.ava{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:99px;background:var(--g4);color:var(--ink7);font-size:10px;font-weight:600;flex:none}
+.in{height:28px;width:100%;padding:0 8px;border-radius:8px;border:1px solid var(--g2);background:var(--g2);outline-offset:0}
+.in:hover{border-color:var(--g3);background:var(--g3)}.in:focus{background:var(--surface);border-color:var(--ink4);box-shadow:var(--sh-sm);outline:0}
+.in::placeholder{color:var(--ink5)}textarea.in{height:auto;padding:8px;resize:vertical}
+select.in{appearance:none;padding-inline-end:24px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--ink5) 50%),linear-gradient(-45deg,transparent 50%,var(--ink5) 50%);background-size:4px 4px;background-repeat:no-repeat;background-position:right 12px center,right 8px center}
+.field{display:grid;gap:5px;align-content:start}.field>span{font-size:13px;color:var(--ink5)}
+.search{position:relative;width:220px}.search svg{position:absolute;left:8px;top:6px;color:var(--ink5);pointer-events:none}.search .in{padding-left:30px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{padding:9px 0;color:var(--ink5);border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap;flex:none}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.seg{display:inline-flex;background:var(--g2);border-radius:8px;padding:2px;flex:none}.seg button{height:24px;padding:0 8px;border-radius:6px;color:var(--ink5);display:flex;align-items:center;gap:6px}.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm)}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--g4)}
+.check{display:flex;gap:8px;align-items:center;cursor:pointer}.check input{width:15px;height:15px;accent-color:var(--solid);margin:0;flex:none}
+dialog{border:0;padding:0;color:inherit;background:var(--surface);box-shadow:var(--sh-xl)}dialog::backdrop{background:var(--shade)}
+dialog.modal{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border-radius:12px;margin:auto}
+dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(600px,100vw);max-width:none}
+dialog.drawer[open]{display:flex;flex-direction:column;animation:in .16s ease-out}@keyframes in{from{transform:translateX(24px);opacity:0}}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 12px}.dbody{padding:4px 20px 20px;display:grid;gap:14px}.dfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
+.toast{position:fixed;inset:auto auto 24px 50%;transform:translateX(-50%);margin:0;border:0;background:oklch(.24 0 0);color:#fff;border-radius:10px;padding:10px 14px;max-width:calc(100vw - 32px);box-shadow:var(--sh-xl)}
+.toast button{text-decoration:underline;margin-left:12px;color:#fff}
+.empty{padding:56px 16px;text-align:center;display:grid;gap:10px;justify-items:center;color:var(--ink5)}.empty h2{color:var(--ink)}
+.skel{height:14px;border-radius:5px;background:var(--g3);animation:pulse 1.2s infinite alternate}@keyframes pulse{to{opacity:.45}}
+/* ---------- 4. Layout ---------- */
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);height:100%}
+.side{background:var(--sidebar);border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:9px;padding:4px 6px 14px;font-weight:600}.brand b{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--solid);color:var(--on-solid);font-size:12px}
+.nav{display:flex;align-items:center;gap:9px;height:30px;padding:0 8px;border-radius:8px;color:var(--ink7);width:100%}.nav:hover{background:var(--g3)}.nav[aria-current=page]{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm)}:root[data-theme=dark] .nav[aria-current=page]{background:var(--g3)}
+.nav[aria-current=page]>svg{color:var(--blue)}
+.nav .n{margin-left:auto;color:var(--ink5);font-size:12px}
+.main{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 20px;border-bottom:1px solid var(--line)}
+.scrollarea{flex:1;overflow:auto;padding:0 20px 40px}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 20px;flex-wrap:wrap}.bar .in{width:auto;max-width:170px}.bar .search .in{width:100%;max-width:none}
+.types{padding:0 20px}
+.group{padding-top:22px}.group>header{display:flex;gap:8px;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1.2fr) 170px 88px 22px;gap:12px;align-items:center;width:100%;min-height:44px;padding:6px;border-bottom:1px solid var(--line)}
+.item:hover{background:var(--g1)}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th{font-weight:420;color:var(--ink5);text-align:start;font-size:13px;white-space:nowrap}th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}th.end,td.end{text-align:end}td:last-child,th:last-child{padding-right:0}
+.cell{display:flex;align-items:center;gap:6px;border-radius:7px;padding:4px 6px;margin-left:-6px;width:max-content;max-width:100%;font-size:13px;white-space:nowrap}.cell:hover{background:var(--g2)}
+.matrix{min-width:820px}.matrix td{padding-block:6px}.matrix :is(td,th){padding-right:6px}.matrix th{white-space:normal}
+.board{display:flex;gap:10px;flex:1;overflow-x:auto;padding:4px 20px 20px;align-items:stretch}
+.lane{flex:1 0 152px;max-width:320px;background:var(--g1);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:8px;overflow:hidden auto}.lane.over{outline:2px solid var(--ring)}
+.lane>header{display:flex;gap:6px;padding:3px 4px;align-items:baseline}
+.cardx{cursor:pointer;display:grid;gap:7px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px;box-shadow:var(--sh-sm)}.cardx:hover{border-color:var(--line3)}:root[data-theme=dark] .cardx{background:var(--g2)}
+/* task drawer */
+.steps{display:flex;gap:4px;padding:4px 20px 0}.steps li{flex:1;font-size:12px;line-height:1.3;color:var(--ink5);overflow-wrap:break-word}.steps li::before{content:"";display:block;height:4px;border-radius:9px;background:var(--g4);margin-bottom:6px}.steps li.done::before{background:var(--f-green)}.steps li.now::before{background:var(--f-blue)}.steps li.now{color:var(--ink);font-weight:500}.around{display:none}
+/* filters, workload */
+.fmenu{position:relative}.fmenu .btn[aria-expanded=true]{border-color:var(--line3)}.fmenu .btn.on{border-color:var(--solid);color:var(--blue);background:var(--blue-b)}
+.fpop{position:absolute;top:34px;left:0;width:250px;max-height:min(400px,60vh);overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-xl);padding:6px;z-index:6}
+.fpop .check{min-height:34px;border-radius:7px;padding:0 8px}.fpop .check:hover{background:var(--g2)}.fpop .check .num{margin-left:auto}.fpop .check.zero{color:var(--ink5)}
+.btn svg.chev{width:12px;height:12px;margin-left:-3px}
+.dot{width:8px;height:8px;border-radius:9px;flex:none;background:var(--ink4)}.dot.red,.seg2 .red{background:var(--f-red)}.dot.amber,.seg2 .amber{background:var(--f-amber)}.dot.green{background:var(--f-green)}.dot.blue,.seg2 .blue{background:var(--f-blue)}.dot.violet{background:var(--f-violet)}.dot.orange{background:var(--f-orange)}
+.load{display:grid;grid-template-columns:22px 120px minmax(0,1fr) 110px;gap:10px;align-items:center;width:100%;min-height:36px;border-radius:8px;padding:0 6px;margin:0 -6px}.load:hover{background:var(--g2)}.seg2{display:flex;gap:2px;height:8px}.seg2 i{display:block;border-radius:3px}
+.lane.none{flex:0 0 40px;align-items:center}.lane.none>header{writing-mode:vertical-rl;white-space:nowrap}.lane.none h3{color:var(--ink5)}
+.next{margin:14px 20px 6px;border:1px solid var(--line2);border-radius:12px;padding:14px;display:grid;gap:12px}
+.dscroll{flex:1;overflow:auto;padding:0 20px 32px}
+.doc{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.doc .in{width:126px;flex:none}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 12px;align-items:center;padding-top:14px}.dl dt{color:var(--ink5)}.dl dd{margin:0}
+.logl li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0}
+/* flows */
+.split{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;padding-top:16px}.split .nav[aria-current=true]{background:var(--g3)}
+.stage{display:grid;grid-template-columns:20px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) 88px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.stage.h{color:var(--ink5);font-size:13px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.pick button{display:flex;gap:8px;align-items:center;padding:9px;border:1px solid var(--line2);border-radius:9px}.pick button[aria-pressed=true]{border-color:var(--solid);box-shadow:inset 0 0 0 1px var(--solid)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu{position:relative}.pop{position:absolute;bottom:38px;left:0;width:250px;background:var(--surface);border-radius:12px;box-shadow:var(--sh-xl);padding:12px;display:grid;gap:11px;z-index:5;border:1px solid var(--line)}
+.foot{margin-top:auto;display:grid;gap:4px}
+.phone{display:none}
+@media(min-width:761px){
+  .app.slim{grid-template-columns:53px minmax(0,1fr)}
+  .slim .brand{justify-content:center;padding:4px 0 14px}.slim .brand span{display:none}
+  .slim .side .nav{justify-content:center;padding:0;height:34px;position:relative}.slim .side .nav>span:not(.n){display:none}
+  .slim .side .nav .n{position:absolute;top:1px;right:3px;font-size:10px;line-height:14px;min-width:14px;padding:0 3px;text-align:center;border-radius:7px;background:var(--solid);color:var(--on-solid)}
+  .slim .who{justify-content:center}.slim .who .trunc{display:none}
+}
+@media(max-width:1000px){.item{grid-template-columns:26px minmax(0,1fr) auto 22px}.item .c-client{display:none}.item .c-stage{display:none}.item .sub{display:block!important}}
+@media(max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.main{grid-row:1;height:auto}
+  .side{grid-row:2;flex-direction:row;border:0;border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-bottom));gap:0}.brand{display:none}
+  .nav{flex-direction:column;gap:2px;height:46px;justify-content:center;font-size:11px;padding:0;position:relative;flex:1 1 0;width:auto}.foot .nav{width:100%;flex:none}.nav .n{position:absolute;top:2px;right:calc(50% - 20px);font-size:11px}
+  .foot{margin:0;flex:1}.foot :is(.who,.tool){display:none}.phone{display:block}.pop{left:auto;right:0;bottom:52px}
+  .top,.bar,.types{padding-inline:16px}.scrollarea{padding-inline:16px}.board{padding-inline:16px}
+  .in,.btn,.btn.md{min-height:40px;font-size:16px}.btn{font-size:14px}.btn.icon{width:40px}.search{width:100%}.search svg{top:12px}.seg button{height:36px}.check{min-height:40px}
+  .bar>.in{flex:1 1 120px;max-width:none}.bar>.grow{display:none}.split{grid-template-columns:minmax(0,1fr);gap:12px}.split>nav{display:flex;overflow-x:auto;gap:4px}.split .nav{flex-direction:row;height:40px;width:auto;padding:0 10px;font-size:14px;flex:none}
+  .stage{grid-template-columns:20px 1fr 1fr;padding:12px 0}.stage.h{display:none}.stage>:nth-child(2){grid-column:2/4}.stage>:nth-child(3){grid-column:2}.stage>:nth-child(5){grid-column:2/4}
+  .lane{flex-basis:70vw}.steps li{font-size:0}.around{display:block}.bar{position:relative}.fmenu{position:static}.fpop{left:16px;right:16px;width:auto;top:calc(100% - 4px)}.fpop .check{min-height:42px}.load{grid-template-columns:22px 92px minmax(0,1fr) 104px}.load .end{white-space:nowrap}.dl{grid-template-columns:96px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><p style="padding:24px">Loading the staging page. It needs internet access the first time, to fetch React.</p></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useRef,useMemo,createContext,useContext}=React;
+
+/* =====================================================================
+   A. SAMPLE DATA  (made-up clients and staff; replace with ERPNext calls)
+   ===================================================================== */
+const TODAY='2026-12-24'; // fixed so the sample periods and deadlines stay sensible
+
+const USERS=[
+  {id:'nadia',name:'Nadia Karim',role:'manager',job:'Manager'},
+  {id:'huda',name:'Huda Nasser',role:'staff',job:'Senior reviewer'},
+  {id:'bilal',name:'Bilal Aziz',role:'staff',job:'Accountant'},
+  {id:'reem',name:'Reem Saleh',role:'staff',job:'Accountant'},
+  {id:'joseph',name:'Joseph Mathew',role:'staff',job:'GR officer'},
+];
+
+// on: who we are waiting for in this step.  rule: what must be true before the step can be finished.
+const ON={us:'Our team',client:'Client',auditor:'Auditor',authority:'Authority'};
+const RULES={none:'Nothing',docs:'All documents received',review:'Reviewer approves',approval:'Client approval recorded',ref:'Reference number entered',fee:'Government fee entered'};
+const s=(k,name,on='us',rule='none')=>({k,name,on,rule});
+const c=n=>({n,src:'client'}), p=n=>({n,src:'portal'}); // p = we can fetch it ourselves with portal access
+const FLOWS={
+  vat:{name:'VAT return',icon:'percent',due:'Last day of the month after the period',bill:'package',
+    stages:[s('collect','Collect documents','client','docs'),s('prepare','Prepare return'),s('review','Review','us','review'),s('approve','Client approval','client','approval'),s('file','File with ZATCA','us','ref'),s('done','Filed')],
+    docs:[c('Sales register'),c('Purchase register'),c('Bank statement'),c('Import report (FASAH)'),c('Previous VAT return')]},
+  books:{name:'Bookkeeping',icon:'book',due:'15th of the next month',bill:'package',
+    stages:[s('collect','Collect documents','client','docs'),s('entry','Post entries'),s('recon','Reconcile bank'),s('review','Review','us','review'),s('report','Send report'),s('done','Closed')],
+    docs:[c('Sales invoices'),c('Purchase invoices'),c('Expense bills'),c('Bank statement'),c('Cash record')]},
+  payroll:{name:'Payroll',icon:'users',due:'Last day of the month',bill:'package',
+    stages:[s('collect','Get attendance','client','docs'),s('prepare','Prepare payroll'),s('approve','Client approval','client','approval'),s('upload','Upload to Mudad','us','ref'),s('gosi','Check GOSI'),s('done','Done')],
+    docs:[c('Attendance sheet'),c('New joiners and leavers'),p('GOSI employee list'),p('Mudad wage file')]},
+  audit:{name:'Audit',icon:'clipboard',due:'31 March after year end',bill:'fixed',
+    stages:[s('collect','Collect documents','client','docs'),s('accounts','Prepare accounts'),s('review','Review','us','review'),s('auditor','With auditor','auditor'),s('queries','Answer queries'),s('sign','Client signs','client','approval'),s('done','Report issued')],
+    docs:[c('CR'),c('VAT registration'),c('VAT returns (4 quarters)'),c('Bank statement'),c('Bank confirmation'),c('Purchase register'),c('Sales register'),p('Rent contract'),p('GOSI receipts'),p('EOSB working'),c('Fixed assets'),c('Debtors statement'),c('Creditors statement'),c('Stock register and value'),c('Zakat certificate'),c('Previous audit report'),c('Loan schedule'),p('Mudad'),p('Qiwa')]},
+  zakat:{name:'Zakat and tax',icon:'landmark',due:'30 April after year end',bill:'fixed',
+    stages:[s('collect','Collect documents','client','docs'),s('compute','Prepare FS and computation'),s('review','Review','us','review'),s('approve','Client approval','client','approval'),s('file','File with ZATCA','us','ref'),s('done','Certificate received')],
+    docs:[c('Fixed assets'),c('Debtors statement'),c('Creditors statement'),c('Loan schedule'),c('Rent payment details'),p('GOSI receipts'),p('Mudad'),p('Qiwa')]},
+  notice:{name:'ZATCA notice',icon:'alert',due:'Date on the notice',bill:'fixed',
+    stages:[s('read','Read notice'),s('collect','Gather documents','client','docs'),s('draft','Draft reply'),s('review','Review','us','review'),s('submit','Submit to ZATCA','us','ref'),s('decision','Awaiting decision','authority'),s('done','Closed')],
+    docs:[c('Copy of the notice'),c('Trial balance'),c('Related-party ledger'),c('Foreign purchases analysis'),c('Government fees statement'),p('GOSI and salary reconciliation'),c('Cost of sales statement')]},
+  gr:{name:'Government service',icon:'stamp',due:'14 days from request',bill:'service',
+    stages:[s('collect','Collect documents','client','docs'),s('fee','Pay government fee','client','fee'),s('submit','Submit on portal','us','ref'),s('process','With authority','authority'),s('done','Handed over')],
+    docs:[c('Iqama copy'),c('Passport copy'),c('Medical insurance'),p('Qiwa contract')]},
+  general:{name:'General task',icon:'check',due:'Set by you',bill:'package',
+    stages:[s('todo','To do'),s('doing','Doing'),s('review','Review','us','review'),s('done','Done')],docs:[]},
+};
+// Billing is switched off for now (owner, 24 Dec 2026). Set to true to bring back the Billing page, prices and invoices.
+const BILLING=false;
+const BILL={package:'Monthly package',fixed:'Fixed fee',service:'Fee plus government charges'};
+
+const CLIENTS=[
+  {id:'C1',name:'Najd Fresh Foods Co.',ar:'شركة نجد للأغذية الطازجة',city:'Riyadh',vat:'monthly',pkg:3500,services:['vat','books','payroll'],owner:'bilal',contact:'Faisal, owner'},
+  {id:'C2',name:'Red Coral Contracting',ar:'المرجان الأحمر للمقاولات',city:'Jeddah',vat:'quarterly',pkg:4200,services:['vat','books','payroll'],owner:'reem',contact:'Samir, finance'},
+  {id:'C3',name:'Tuwaiq Medical Supplies',ar:'طويق للمستلزمات الطبية',city:'Riyadh',vat:'quarterly',pkg:2500,services:['vat','books'],owner:'bilal',contact:'Dr. Lina, partner'},
+  {id:'C4',name:'Sahab Logistics',ar:'سحاب للخدمات اللوجستية',city:'Dammam',vat:'monthly',pkg:5000,services:['vat','books','payroll'],owner:'reem',contact:'Imran, operations'},
+  {id:'C5',name:'Marjan Stationery Est.',ar:'مؤسسة مرجان للقرطاسية',city:'Jeddah',vat:'quarterly',pkg:2000,services:['vat'],owner:'reem',contact:'Yousef, owner'},
+  {id:'C6',name:'Qimam Electrical Trading',ar:'قمم للتجارة الكهربائية',city:'Al Khobar',vat:'quarterly',pkg:0,services:[],owner:'bilal',contact:'Tariq, manager'},
+  {id:'C7',name:'Dar Al Bahar Restaurants',ar:'مطاعم دار البحار',city:'Jeddah',vat:'quarterly',pkg:2800,services:['vat','payroll'],owner:'bilal',contact:'Rana, accounts'},
+  {id:'C8',name:'Wadi Print House',ar:'وادي للطباعة',city:'Riyadh',vat:'quarterly',pkg:0,services:[],owner:'reem',contact:'Adel, owner'},
+];
+
+let seq=40;
+function mk(type,client,period,due,who,stage,o={}){
+  const f=FLOWS[type], at=f.stages.findIndex(x=>x.k===stage), dc=f.stages.findIndex(x=>x.rule==='docs');
+  return {id:'TASK-2026-000'+(++seq),type,client,period,subject:o.subject||'',due,who,rev:o.rev||(who==='huda'?'nadia':'huda'),stage,urgent:!!o.urgent,
+    docs:f.docs.map((d,i)=>({...d,st:at>dc||i<(o.got||0)?'Received':'Pending'})),
+    approved:!!o.approved,ref:o.ref||'',gov:o.gov||0,bill:o.bill||f.bill,fee:o.fee||0,inv:o.inv||'',
+    time:o.time||[],log:[{u:who,d:o.made||'2026-12-08',x:'Created this work'},...(o.log||[])]};
+}
+const SEED=()=>{seq=40;return {
+  flows:JSON.parse(JSON.stringify(FLOWS)),clients:CLIENTS,
+  work:[
+    mk('vat','C1','Nov 2026','2026-12-31','bilal','review',{time:[{u:'bilal',h:3.5,d:'2026-12-22',n:'Return and working'}],log:[{u:'bilal',d:'2026-12-22',x:'Ready for review. Two import invoices were posted late, please check box 7.'}]}),
+    mk('vat','C4','Nov 2026','2026-12-31','reem','approve',{log:[{u:'huda',d:'2026-12-23',x:'Approved the review'}]}),
+    mk('vat','C3','Q4 2026','2027-01-31','bilal','collect',{got:1}),
+    mk('vat','C5','Q4 2026','2027-01-31','reem','collect',{got:0}),
+    mk('books','C1','Nov 2026','2026-12-15','bilal','recon',{time:[{u:'bilal',h:6,d:'2026-12-20',n:'Purchase entries'}]}),
+    mk('books','C2','Nov 2026','2026-12-15','reem','collect',{got:3,log:[{u:'reem',d:'2026-12-17',x:'Asked again on WhatsApp for the bank statement'}]}),
+    mk('books','C4','Nov 2026','2026-12-15','reem','done',{time:[{u:'reem',h:9,d:'2026-12-13',n:'Full month'}]}),
+    mk('books','C3','Nov 2026','2026-12-28','bilal','entry'),
+    mk('payroll','C1','Dec 2026','2026-12-31','bilal','prepare'),
+    mk('payroll','C2','Dec 2026','2026-12-31','reem','collect',{got:1}),
+    mk('payroll','C4','Dec 2026','2026-12-31','reem','approve'),
+    mk('audit','C6','FY 2025','2026-12-20','huda','queries',{fee:7000,urgent:true,rev:'nadia',time:[{u:'huda',h:14,d:'2026-12-18',n:'Schedules and sampling'}],log:[{u:'huda',d:'2026-12-21',x:'Auditor asked for payment proof on 6 purchase samples'}]}),
+    mk('audit','C2','FY 2026','2027-03-31','huda','collect',{got:6,fee:9000,rev:'nadia'}),
+    mk('zakat','C8','FY 2025','2026-12-27','reem','file',{fee:4000,approved:true}),
+    mk('zakat','C6','FY 2025','2026-12-10','bilal','done',{fee:4000,ref:'ZK-884120'}),
+    mk('notice','C7','FY 2025','2027-01-06','bilal','draft',{fee:3000,urgent:true,log:[{u:'nadia',d:'2026-12-16',x:'Three amounts disallowed: cost of sales, salaries, government fees. Reply must cover each one.'}]}),
+    mk('gr','C2','','2026-12-23','joseph','fee',{subject:'Iqama renewal, Karim D.',fee:200}),
+    mk('gr','C4','','2026-12-29','joseph','process',{subject:'Exit re-entry visa, Anil P.',fee:100,gov:200,ref:'MQ-55102'}),
+    mk('gr','C7','','2026-12-18','joseph','done',{subject:'Sponsorship transfer, Rahim U.',fee:500,gov:2000,ref:'QW-20933'}),
+    mk('gr','C5','','2027-01-04','joseph','collect',{got:2,subject:'Work permit renewal, Sunil K.',fee:200}),
+    mk('general','C3','','2026-12-24','nadia','doing',{subject:'Renew service agreement for 2027',rev:'huda'}),
+    mk('general','C8','','2026-12-30','bilal','todo',{subject:'Move opening balances from Tally',rev:'huda'}),
+  ],
+  invoices:[
+    {id:'ACC-SINV-2026-00031',client:'C4',what:'Monthly package, Dec 2026',date:'2026-12-20',due:'2027-01-04',net:5000,gov:0,paid:false,month:'Dec 2026',draft:false},
+    {id:'ACC-SINV-2026-00030',client:'C1',what:'Monthly package, Nov 2026',date:'2026-11-30',due:'2026-12-15',net:3500,gov:0,paid:false,month:'Nov 2026',draft:false},
+    {id:'ACC-SINV-2026-00029',client:'C2',what:'Monthly package, Nov 2026',date:'2026-11-30',due:'2026-12-15',net:4200,gov:0,paid:true,month:'Nov 2026',draft:false},
+    {id:'ACC-SINV-2026-00028',client:'C5',what:'CR amendment',date:'2026-11-18',due:'2026-12-03',net:300,gov:1200,paid:false,month:'',draft:false},
+  ]};};
+
+/* =====================================================================
+   B. HELPERS
+   ===================================================================== */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const D=x=>{const[y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(x,n)=>{const d=D(x);d.setDate(d.getDate()+n);return iso(d)};
+const days=x=>Math.round((D(x)-D(TODAY))/864e5);
+const fmt=x=>x?D(x).getDate()+' '+MON[D(x).getMonth()]+(x.slice(0,4)!==TODAY.slice(0,4)?' '+x.slice(0,4):''):'';
+const lateBy=n=>-n+(n===-1?' day late':' days late');
+const sar=n=>'SAR '+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const total=i=>i.net*1.15+i.gov;
+const userOf=id=>USERS.find(u=>u.id===id)||{name:'Nobody',id:''};
+const idx=(w,f)=>f.stages.findIndex(x=>x.k===w.stage);
+const stageOf=(w,flows)=>flows[w.type].stages[idx(w,flows[w.type])];
+const isDone=(w,flows)=>idx(w,flows[w.type])===flows[w.type].stages.length-1;
+const titleOf=(w,flows)=>w.subject||(flows[w.type].name+(w.period?', '+w.period:''));
+const missing=w=>w.docs.filter(d=>d.st==='Pending'||d.st==='Partial');
+const turn=(w,flows)=>stageOf(w,flows).rule==='review'?w.rev:w.who; // whose move it is
+function dueFor(type,period){
+  let y,m; const a=period.split(' ');
+  if(a[0]==='FY'){y=+a[1];m=12}else if(/^Q\d/.test(a[0])){y=+a[1];m=+a[0][1]*3}else if(a[1]){y=+a[1];m=MON.indexOf(a[0])+1}
+  if(!y) return add(TODAY,type==='notice'?30:14);
+  if(type==='vat') return iso(new Date(y,m+1,0));
+  if(type==='books') return iso(new Date(y,m,15));
+  if(type==='payroll') return iso(new Date(y,m,0));
+  if(type==='zakat') return iso(new Date(y+1,3,30));
+  if(type==='audit') return iso(new Date(y+1,2,31));
+  return add(TODAY,type==='notice'?30:14);
+}
+function periodsFor(type,client){
+  if(type==='vat'&&client&&client.vat==='quarterly') return ['Q4 2026','Q3 2026','Q1 2027'];
+  if(['vat','books','payroll'].includes(type)) return ['Dec 2026','Nov 2026','Jan 2027'];
+  if(['audit','zakat','notice'].includes(type)) return ['FY 2025','FY 2026','FY 2024'];
+  return [];
+}
+// Can this step be finished? Returns '' when yes, otherwise the reason.
+function blocked(w,st,me){
+  if(st.rule==='docs'&&missing(w).length) return missing(w).length+' documents are still missing';
+  if(st.rule==='review'&&(me.id===w.who||(me.id!==w.rev&&me.role!=='manager'))) return userOf(w.rev).name+' has to approve this';
+  if(st.rule==='approval'&&!w.approved) return 'Client approval is not recorded yet';
+  if(st.rule==='ref'&&!w.ref.trim()) return 'Enter the reference number first';
+  if(st.rule==='fee'&&!(w.gov>0)) return 'Enter the government fee first';
+  return '';
+}
+
+/* =====================================================================
+   C. UI COMPONENTS  (same names and props as @rtcamp/frappe-ui-react where one exists)
+   ===================================================================== */
+const HUE={vat:'blue',books:'green',payroll:'violet',audit:'orange',zakat:'teal',notice:'pink',gr:'cyan',general:''}; // colour of each kind of work
+const FACE={nadia:'violet',huda:'pink',bilal:'blue',reem:'teal',joseph:'orange'};
+// Who has the next step. The same five colours are used in lists, the board, filters and the client grid.
+const WHERE={us:['Our team','blue','Team'],review:['In review','violet','Review'],client:['Waiting on client','amber','Client'],out:['Auditor or authority','orange','Outside'],done:['Finished','green','Done']};
+const whereOf=(w,flows)=>{if(isDone(w,flows))return 'done';const x=stageOf(w,flows);return x.rule==='review'?'review':x.on==='us'?'us':x.on==='client'?'client':'out'};
+const DUE={late:['Late','red'],soon:['Next 7 days','amber'],later:['Later','']};
+const dueOf=w=>{const n=days(w.due);return n<0?'late':n<=7?'soon':'later'};
+const NOFILTER={kind:[],where:[],due:[],who:[]};
+const PATHS={
+  inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z',
+  list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',board:'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z',
+  building:'M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4',
+  receipt:'M5 3v18l2.5-1.5L10 21l2-1.5L14 21l2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5zM9 9h6M9 13h6',
+  flow:'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',
+  percent:'M19 5 5 19M6.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  book:'M12 7v14M3 18V4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z',
+  users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  clipboard:'M9 3h6v4H9zM15 5h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3M9 14l2 2 4-4',
+  landmark:'M3 21h18M5 21v-9M10 21v-9M14 21v-9M19 21v-9M12 3 3 9h18z',alert:'M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+  stamp:'M5 21h14M6 17h12v-2a2 2 0 0 0-2-2h-2.5c0-3 1.5-4 1.5-6.5a3 3 0 0 0-6 0C9 9 10.500 10 10.500 13H8a2 2 0 0 0-2 2z',
+  check:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM8.500 12l2.500 2.500 4.500-5',
+  plus:'M12 5v14M5 12h14',x:'M18 6 6 18M6 6l12 12',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.300-4.300',
+  up:'M12 19V5M5 12l7-7 7 7',down:'M12 5v14M19 12l-7 7-7-7',back:'M19 12H5M12 19l-7-7 7-7',
+  sliders:'M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4',moon:'M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z',sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4l1.4-1.4M17 7l1.4-1.4',copy:'M9 9h11v11H9zM5 15H4V4h11v1',chev:'M6 9l6 6 6-6',panel:'M4 5h16v14H4zM9 5v14',
+};
+const Icon=({name})=><svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]}/></svg>;
+const Tile=({type,name,small})=><span className={`tile ${HUE[type]||''} ${small?'s':''}`}><Icon name={name}/></span>;
+const Button=({label,variant='subtle',size='sm',icon,iconLeft,...r})=><button type="button" className={`btn ${variant} ${size} ${icon?'icon':''}`} aria-label={icon?label:undefined} title={icon?label:undefined} {...r}>{(icon||iconLeft)&&<Icon name={icon||iconLeft}/>}{!icon&&label}</button>;
+const Badge=({label,theme='gray'})=><span className={'badge '+theme}>{label}</span>;
+const Avatar=({user})=>{const u=userOf(user);return <span className={"ava "+(FACE[user]||"")} title={u.name} role="img" aria-label={u.name}>{u.name.split(' ').map(x=>x[0]).join('')}</span>};
+const Select=({value,onChange,options,...r})=><select className="in" value={value} onChange={e=>onChange(e.target.value)} {...r}>{options.map(o=>Array.isArray(o)?<option key={o[0]} value={o[0]}>{o[1]}</option>:<option key={o}>{o}</option>)}</select>;
+const Field=({label,children})=><label className="field"><span>{label}</span>{children}</label>;
+const Tabs=({tabs,value,onChange,label})=><div className="tabs" role="tablist" aria-label={label}>{tabs.map(([k,t])=><button key={k} role="tab" aria-selected={value===k} onClick={()=>onChange(k)}>{t}</button>)}</div>;
+function Dialog({title,onClose,children,footer,className='modal'}){
+  const ref=useRef();
+  useEffect(()=>{const d=ref.current;d.showModal();return()=>d.close()},[]);
+  return <dialog ref={ref} className={className} aria-label={title} onCancel={e=>{if(e.target===ref.current){e.preventDefault();onClose()}}} onMouseDown={e=>{if(e.target===ref.current)onClose()}}>
+    {className==='modal'?<><div className="dhead"><h1>{title}</h1><Button variant="ghost" icon="x" label="Close" onClick={onClose}/></div><div className="dbody">{children}</div>{footer&&<div className="dfoot">{footer}</div>}</>:children}
+  </dialog>;
+}
+const Empty=({title,text,children})=><div className="empty"><h2>{title}</h2><p>{text}</p>{children}</div>;
+const Due=({w,flows})=>{const n=days(w.due);if(isDone(w,flows))return <span className="mut sm">{fmt(w.due)}</span>;
+  return <span style={{whiteSpace:'nowrap'}} className={'sm '+(n<0?'late':n<=2?'med':'mut')}>{n<0?lateBy(n):n===0?'Today':n===1?'Tomorrow':fmt(w.due)}</span>};
+const Stage=({w,flows})=>{const st=stageOf(w,flows);return <Badge label={st.name} theme={WHERE[whereOf(w,flows)][1]}/>};
+
+/* =====================================================================
+   D. STORE  (swap these functions for ERPNext calls; keep the names)
+   ===================================================================== */
+const Ctx=createContext();const useApp=()=>useContext(Ctx);
+const KEY='sw-staging-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||SEED()}catch(e){return SEED()}};
+const readHash=()=>{const[a,t]=location.hash.replace(/^#\/?/,'').split('?t=');const[page,id]=a.split('/');return{page:page||'my',id:id||'',task:t||''}};
+const go=(page,id='',task='')=>{location.hash='/'+page+(id?'/'+id:'')+(task?'?t='+task:'')};
+
+function App(){
+  const[db,setDb]=useState(load);const[meId,setMe]=useState('nadia');const[data,setData]=useState('sample');
+  // Menu size is a personal setting for this browser, so it is kept apart from the sample data and survives a reset.
+  const[slim,setSlim]=useState(()=>{try{return localStorage.getItem('sw-menu')==='slim'}catch(e){return false}});
+  const shrink=()=>{setSlim(!slim);try{localStorage.setItem('sw-menu',slim?'full':'slim')}catch(e){}};
+  const[theme,pickTheme]=useState(()=>{try{const s=localStorage.getItem('sw-theme');if(s)return s}catch(e){}return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'});
+  const setTheme=v=>{pickTheme(v);try{localStorage.setItem('sw-theme',v)}catch(e){}};
+  const[route,setRoute]=useState(readHash);const[toast,setToast]=useState(null);const[creating,setCreating]=useState(null);const[flt,setFlt]=useState(NOFILTER);
+  useEffect(()=>{const f=()=>setRoute(readHash());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+  useEffect(()=>{document.documentElement.dataset.theme=theme},[theme]);
+  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}},[db]);
+  const me=userOf(meId),manager=me.role==='manager';
+  const say=(text,undo)=>setToast({text,undo,n:Date.now()});
+  const commit=(next,text)=>{const prev=db;setDb(next);if(text)say(text,()=>{setDb(prev);setToast(null)})};
+  const patch=(id,ch,note,text)=>commit({...db,work:db.work.map(w=>w.id===id?{...w,...ch,log:note?[...w.log,{u:me.id,d:TODAY,x:note}]:w.log}:w)},text);
+  // Move to another step. Going forward checks every rule on the way.
+  const move=(w,k,note)=>{
+    const f=db.flows[w.type],a=idx(w,f),b=f.stages.findIndex(x=>x.k===k);if(a===b)return;
+    if(b>a)for(let i=a;i<b;i++){const why=blocked(w,f.stages[i],me);if(why)return say(why)}
+    const ap=f.stages.findIndex(x=>x.rule==='approval');
+    patch(w.id,{stage:k,approved:b<=ap?false:w.approved},note||(b>a?'Moved to ':'Sent back to ')+f.stages[b].name,(b>a?'Moved to ':'Sent back to ')+f.stages[b].name);
+  };
+  const createWork=list=>{let n=Math.max(40,...db.work.map(w=>+w.id.split('-')[2]));
+    const made=list.map(o=>({id:'TASK-2026-'+String(++n).padStart(5,'0'),subject:'',period:'',urgent:false,approved:false,ref:'',gov:0,fee:0,inv:'',time:[],bill:db.flows[o.type].bill,
+      stage:db.flows[o.type].stages[0].k,docs:db.flows[o.type].docs.map(d=>({...d,st:'Pending'})),log:[{u:me.id,d:TODAY,x:'Created this work'}],...o}));
+    commit({...db,work:[...db.work,...made]},made.length===1?'Work created':made.length+' pieces of work created');return made};
+  const invoice=(client,lines,month)=>{const n=Math.max(0,...db.invoices.map(i=>+i.id.split('-')[3]))+1,id='ACC-SINV-2026-'+String(n).padStart(5,'0');
+    const inv={id,client,date:TODAY,due:add(TODAY,15),paid:false,draft:true,month:month||'',what:lines.map(l=>l.t).join('; '),net:lines.reduce((a,l)=>a+l.fee,0),gov:lines.reduce((a,l)=>a+l.gov,0)};
+    const ids=lines.map(l=>l.id);commit({...db,invoices:[inv,...db.invoices],work:db.work.map(w=>ids.includes(w.id)?{...w,inv:id}:w)},'Draft invoice created')};
+  const shown=data==='empty'?{...db,work:[],clients:[],invoices:[]}:db;
+  const ctx={db:shown,flows:db.flows,me,manager,patch,move,commit,createWork,invoice,say,route,setCreating,flt,setFlt,open:id=>go(route.page,route.id,id),client:id=>db.clients.find(x=>x.id===id)||{name:'Unknown client'}};
+  const mine=shown.work.filter(w=>!isDone(w,db.flows)&&turn(w,db.flows)===me.id).length;
+  const nav=[['my','My work','inbox',mine],['work','All work','list'],['clients','Clients','building'],...(manager&&BILLING?[['billing','Billing','receipt']]:[]),...(manager?[['flows','Flows','flow']]:[])];
+  const page=nav.some(n=>n[0]===route.page)?route.page:'my';
+  const View={my:MyWork,work:AllWork,clients:route.id?ClientPage:Clients,billing:Billing,flows:Flows}[page];
+  const task=route.task&&shown.work.find(w=>w.id===route.task);
+  return <Ctx.Provider value={ctx}>
+    <div className={'app'+(slim?' slim':'')}>
+      <nav className="side" aria-label="Main">
+        <div className="brand"><b>60</b><span>Sixty World</span></div>
+        {nav.map(([k,t,ic,n])=><button key={k} className="nav" title={slim?t:undefined} aria-label={n>0?`${t}, ${n}`:t} aria-current={page===k?'page':undefined} onClick={()=>go(k)}><Icon name={ic}/><span>{t}</span>{n>0&&<span className="n num">{n}</span>}</button>)}
+        <div className="foot">
+          <Staging {...{meId,setMe,data,setData,theme,setTheme,reset:()=>{commit(SEED(),'Sample data reset')}}}/>
+          {[[slim?'Expand menu':'Shrink menu','panel',shrink],theme==='dark'?['Light mode','sun',()=>setTheme('light')]:['Dark mode','moon',()=>setTheme('dark')]].map(([label,icon,act])=><button type="button" key={icon==='panel'?'menu':'theme'} className="nav tool" title={slim?label:undefined} aria-label={label} onClick={act}><Icon name={icon}/><span>{label}</span></button>)}
+          <div className="row who" title={me.name} style={{padding:'6px'}}><Avatar user={meId}/><span className="trunc">{me.name}</span></div>
+        </div>
+      </nav>
+      <main className="main">{data==='loading'?<Loading/>:data==='error'?<Failed retry={()=>setData('sample')}/>:<View key={page+route.id+meId}/>}</main>
+    </div>
+    {task&&<Task key={task.id} w={task}/>}
+    {creating&&<NewWork preset={creating} onClose={()=>setCreating(null)}/>}
+    <Toast toast={toast} clear={()=>setToast(null)}/>
+  </Ctx.Provider>;
+}
+function Toast({toast,clear}){
+  const ref=useRef();
+  useEffect(()=>{const el=ref.current;if(!toast||!el)return;if(el.showPopover){if(el.matches(':popover-open'))el.hidePopover();el.showPopover()}const t=setTimeout(clear,5000);return()=>clearTimeout(t)},[toast]);
+  return toast&&<div className="toast" ref={ref} popover="manual" role="status">{toast.text}{toast.undo&&<button onClick={toast.undo}>Undo</button>}</div>;
+}
+// Staging-only controls. Leave this out of the real app.
+function Staging({meId,setMe,data,setData,theme,setTheme,reset}){
+  const[open,setOpen]=useState(false);const ref=useRef();
+  useEffect(()=>{if(!open)return;const f=e=>{if(!ref.current.contains(e.target))setOpen(false)},k=e=>{if(e.key==='Escape')setOpen(false)};addEventListener('mousedown',f);addEventListener('keydown',k);return()=>{removeEventListener('mousedown',f);removeEventListener('keydown',k)}},[open]);
+  return <div className="menu" ref={ref}>
+    {open&&<div className="pop">
+      <Field label="View as"><Select value={meId} onChange={setMe} options={USERS.map(u=>[u.id,`${u.name}, ${u.job}`])}/></Field>
+      <Field label="Data"><Select value={data} onChange={setData} options={[['sample','Sample data'],['empty','Empty account'],['loading','Loading'],['error','ERPNext not reachable']]}/></Field>
+      <div className="phone"><Field label="Theme"><Select value={theme} onChange={setTheme} options={[['light','Light'],['dark','Dark']]}/></Field></div>
+      <Button label="Reset sample data" onClick={reset}/>
+      <p className="mut sm">Not connected to ERPNext. All clients, people and amounts are made up.</p>
+    </div>}
+    <button className="nav" title="Staging" aria-label="Staging" aria-expanded={open} onClick={()=>setOpen(!open)}><Icon name="sliders"/><span>Staging</span></button>
+  </div>;
+}
+const Top=({title,children})=><header className="top"><h1 className="trunc">{title}</h1><div className="row">{children}</div></header>;
+const NewButton=({preset={}})=>{const{setCreating}=useApp();return <Button variant="solid" iconLeft="plus" label="New work" onClick={()=>setCreating(preset)}/>};
+const Loading=()=><><Top title="Loading"/><div className="scrollarea" aria-busy="true"><div className="col" style={{paddingTop:24,gap:24}}>{[70,52,64,45,58,66,40].map((w,i)=><div key={i} className="skel" style={{width:w+'%'}}/>)}</div></div></>;
+const Failed=({retry})=><Empty title="Could not reach ERPNext" text="Nothing was lost. Check your connection, then try again."><Button variant="solid" label="Try again" onClick={retry}/></Empty>;
+
+/* =====================================================================
+   E. PAGES
+   ===================================================================== */
+function Item({w,own}){ // own: on a client's page the client name is already in the title
+  const{flows,open,client}=useApp();const cl=client(w.client).name,ti=titleOf(w,flows);
+  return <button className="item" onClick={()=>open(w.id)}><Tile type={w.type} name={flows[w.type].icon}/>
+    <span><span className="row"><span className="med trunc">{own?ti:cl}</span>{w.urgent&&<Badge label="Urgent" theme="red"/>}</span><span className="sub mut sm trunc" style={{display:'none'}}>{own?'':ti+' · '}{stageOf(w,flows).name}</span></span>
+    <span className="c-client mut trunc">{own?'':ti}</span><span className="c-stage"><Stage w={w} flows={flows}/></span><Due w={w} flows={flows}/><Avatar user={turn(w,flows)}/></button>;
+}
+const byDue=(a,b)=>a.due<b.due?-1:a.due>b.due?1:0;
+function MyWork(){
+  const{db,flows,me,manager}=useApp();
+  const live=db.work.filter(w=>!isDone(w,flows)).sort(byDue);
+  const mine=live.filter(w=>turn(w,flows)===me.id);
+  const wait=w=>stageOf(w,flows).on!=='us'&&days(w.due)>=0;
+  const act=mine.filter(w=>!wait(w));
+  const team=live.filter(w=>turn(w,flows)!==me.id);
+  const groups=[['Late','red',act.filter(w=>dueOf(w)==='late')],...(manager?[['Late in the team','red',team.filter(w=>dueOf(w)==='late')],['Waiting for review','violet',team.filter(w=>dueOf(w)!=='late'&&whereOf(w,flows)==='review')]]:[]),
+    ['Next 7 days','amber',act.filter(w=>dueOf(w)==='soon')],['Later','gray',act.filter(w=>dueOf(w)==='later')],['Waiting on a client or authority','amber',mine.filter(wait)],
+    ...(manager?[]:[['With the reviewer','violet',live.filter(w=>w.who===me.id&&turn(w,flows)!==me.id)]])].filter(g=>g[2].length);
+  return <><Top title="My work"><NewButton/></Top><div className="scrollarea">
+    {manager&&live.length>0&&<Workload live={live}/>}
+    {groups.map(([t,c,l])=><section className="group" key={t}><header><h2>{t}</h2><Badge label={l.length} theme={c}/></header>{l.map(w=><Item key={w.id} w={w}/>)}</section>)}
+    {!groups.length&&<Empty title="Nothing is waiting for you" text="New work assigned to you will show up here."/>}
+  </div></>;
+}
+// Open work per person, counted by whose move it is. Click a person to see their list.
+function Workload({live}){
+  const{flows,setFlt}=useApp();
+  const rows=USERS.map(u=>{const l=live.filter(w=>turn(w,flows)===u.id);return{u,n:l.length,p:['late','soon','later'].map(k=>[k,l.filter(w=>dueOf(w)===k).length])}});
+  const max=Math.max(1,...rows.map(r=>r.n));
+  return <section className="group"><header style={{border:0,paddingBottom:4}}><h2 className="grow">Team workload</h2>{Object.entries(DUE).map(([k,d])=><span key={k} className="row sm mut" style={{gap:5}}><span className={'dot '+(d[1]||'blue')}/>{d[0]}</span>)}</header>
+    {rows.map(({u,n,p})=><button key={u.id} className="load" onClick={()=>{setFlt({...NOFILTER,who:[u.id]});go('work')}}><Avatar user={u.id}/><span className="trunc">{u.name}</span>
+      <span className="seg2">{p.filter(x=>x[1]).map(([k,c])=><i key={k} className={DUE[k][1]||'blue'} style={{width:c/max*100+'%'}}/>)}</span><span className="sm mut num end">{n} open{p[0][1]>0&&<>, <span className="late">{p[0][1]} late</span></>}</span></button>)}</section>;
+}
+// A button that opens a list of tick boxes. It stays open while ticking; click outside or press Escape to close.
+function FilterMenu({name,opts,on,tick,count}){
+  const[open,setOpen]=useState(false);const ref=useRef();
+  useEffect(()=>{if(!open)return;const f=e=>{if(!ref.current.contains(e.target))setOpen(false)},k=e=>{if(e.key==='Escape'){setOpen(false);ref.current.querySelector('button').focus()}};addEventListener('mousedown',f);addEventListener('keydown',k);return()=>{removeEventListener('mousedown',f);removeEventListener('keydown',k)}},[open]);
+  const picked=opts.filter(o=>on.includes(o[0]));
+  return <div className="fmenu" ref={ref}><button type="button" className={'btn outline '+(picked.length?'on':'')} aria-expanded={open} onClick={()=>setOpen(!open)}>{picked.length?name+': '+(picked.length===1?picked[0][1]:picked.length):name}<svg className="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS.chev}/></svg></button>
+    {open&&<div className="fpop" role="group" aria-label={name}>{opts.map(([k,label,mark])=>{const c=count(k);return <label key={k} className={'check '+(c?'':'zero')}><input type="checkbox" checked={on.includes(k)} onChange={()=>tick(k)}/>{mark}<span className="trunc">{label}</span><span className="num sm mut">{c}</span></label>})}</div>}</div>;
+}
+function AllWork(){
+  const{db,flows,client,open,move,flt,setFlt}=useApp();
+  const[view,setView]=useState('list');const[q,setQ]=useState('');const[over,setOver]=useState('');
+  // Ticks in one group widen the result (or), groups narrow it (and). Nothing ticked means everything unfinished.
+  const test={kind:(w,l)=>l.includes(w.type),where:(w,l)=>l.includes(whereOf(w,flows)),due:(w,l)=>!isDone(w,flows)&&l.includes(dueOf(w)),who:(w,l)=>l.includes(turn(w,flows))};
+  const found=db.work.filter(w=>(titleOf(w,flows)+' '+client(w.client).name+' '+w.id+' '+w.ref).toLowerCase().includes(q.toLowerCase())).sort(byDue);
+  const pass=(w,skip)=>Object.keys(test).every(g=>g===skip||!flt[g].length||test[g](w,flt[g]));
+  const open1=w=>flt.where.length||view==='board'||!isDone(w,flows);
+  const rows=found.filter(w=>pass(w)&&open1(w));
+  const count=(g,k)=>found.filter(w=>pass(w,g)&&(g==='where'||open1(w))&&test[g](w,[k])).length;
+  const tick=(g,k)=>setFlt({...flt,[g]:flt[g].includes(k)?flt[g].filter(x=>x!==k):[...flt[g],k]});
+  const used=Object.values(flt).reduce((a,l)=>a+l.length,0);
+  const one=flt.kind.length===1?flt.kind[0]:'';
+  const groups=[['kind','Kind of work',Object.entries(flows).map(([k,f])=>[k,f.name,<Tile type={k} name={f.icon} small/>])],
+    ['where','Next step',Object.entries(WHERE).map(([k,x])=>[k,x[0],<span className={'dot '+x[1]}/>])],
+    ['due','Due',Object.entries(DUE).map(([k,x])=>[k,x[0],<span className={'dot '+x[1]}/>])],
+    ['who','Person',USERS.map(u=>[u.id,u.name,<Avatar user={u.id}/>])]];
+  // One kind ticked: the board shows that flow's steps and cards can be dragged. Otherwise it groups by who has the next step.
+  const lanes=one?flows[one].stages.map(x=>({k:x.k,name:x.name,l:rows.filter(w=>w.stage===x.k)})):Object.entries(WHERE).map(([k,x])=>({k,name:x[0],dot:x[1],l:rows.filter(w=>whereOf(w,flows)===k)}));
+  return <><Top title="All work"><NewButton preset={one?{type:one}:{}}/></Top>
+        <div className="bar"><div className="search"><Icon name="search"/><input className="in" aria-label="Search work" placeholder="Search work or client" value={q} onChange={e=>setQ(e.target.value)}/></div>
+          {groups.map(([g,name,opts])=><FilterMenu key={g} name={name} opts={opts} on={flt[g]} tick={k=>tick(g,k)} count={k=>count(g,k)}/>)}
+          {used>0&&<Button variant="ghost" label="Clear" onClick={()=>setFlt(NOFILTER)}/>}
+          <span className="grow"/><div className="seg"><button aria-pressed={view==='list'} onClick={()=>setView('list')}><Icon name="list"/>List</button><button aria-pressed={view==='board'} onClick={()=>setView('board')}><Icon name="board"/>Board</button></div></div>
+        {!rows.length?<Empty title="No work found" text={used||q?'Try fewer filters or a different search.':'Create the first piece of work to get going.'}/>
+        :view==='list'?<div className="scrollarea">{rows.map(w=><Item key={w.id} w={w}/>)}</div>
+        :<div className="board">{lanes.map(L=><section key={L.k} className={'lane '+(L.l.length?'':'none ')+(over===L.k?'over':'')} aria-label={L.name}
+            onDragOver={e=>{if(one){e.preventDefault();setOver(L.k)}}} onDragLeave={()=>setOver('')} onDrop={e=>{setOver('');const w=db.work.find(x=>x.id===e.dataTransfer.getData('text'));if(w&&one)move(w,L.k)}}>
+            <header>{L.dot&&<span className={'dot '+L.dot}/>}<h3>{L.name}</h3><span className="mut num sm">{L.l.length}</span></header>
+            {L.l.map(w=><div key={w.id} className="cardx" role="button" tabIndex={0} draggable={!!one} onDragStart={e=>{e.dataTransfer.setData('text',w.id);e.dataTransfer.effectAllowed='move'}} onClick={()=>open(w.id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(w.id)}}}>
+              <span className="row" style={{alignItems:'flex-start'}}><Tile type={w.type} name={flows[w.type].icon} small/><span className="med">{client(w.client).name}</span></span><span className="mut sm">{one&&!w.subject?w.period:titleOf(w,flows)}{stageOf(w,flows).rule==='docs'&&`, ${w.docs.length-missing(w).length}/${w.docs.length} documents`}</span>
+              <span className="row"><Due w={w} flows={flows}/>{w.urgent&&<Badge label="Urgent" theme="red"/>}<span className="grow"/><Avatar user={turn(w,flows)}/></span></div>)}
+          </section>)}</div>}
+  </>;
+}
+const Cell=({w})=>{const{flows,open}=useApp();const n=days(w.due),x=WHERE[whereOf(w,flows)],fin=isDone(w,flows),full=`${titleOf(w,flows)}: ${stageOf(w,flows).name}, ${fin?'finished':n<0?lateBy(n):'due '+fmt(w.due)}`;
+  return <button className="cell" title={full} aria-label={full} onClick={()=>open(w.id)}><Badge label={x[2]} theme={x[1]}/>{!fin&&n<=7&&<span className={'sm '+(n<0?'late':'mut')}>{n<0?-n+'d late':fmt(w.due)}</span>}</button>};
+function Clients(){
+  const{db,flows,manager}=useApp();const[q,setQ]=useState('');const[start,setStart]=useState(false);
+  const cols=['vat','books','payroll','audit','zakat','notice','gr'];
+  const list=db.clients.filter(x=>(x.name+x.ar+x.city).toLowerCase().includes(q.toLowerCase()));
+  const pick=(cl,t)=>{const l=db.work.filter(w=>w.client===cl&&w.type===t).sort(byDue);return l.find(w=>!isDone(w,flows))||l[l.length-1]};
+  return <><Top title="Clients">{manager&&db.clients.length>0&&<Button label="Start December work" onClick={()=>setStart(true)}/>}</Top>
+    <div className="bar"><div className="search"><Icon name="search"/><input className="in" aria-label="Search clients" placeholder="Search clients" value={q} onChange={e=>setQ(e.target.value)}/></div><span className="mut sm">Shows who has the next step. Dates appear when work is late or due within 7 days.</span></div>
+    <div className="scrollarea">{list.length?<div className="tablewrap"><table className="matrix"><thead><tr><th>Client</th>{cols.map(k=><th key={k}>{flows[k].name}</th>)}</tr></thead><tbody>
+      {list.map(x=><tr key={x.id}><td><button className="cell" onClick={()=>go('clients',x.id)}><span className="med" style={{fontSize:14}}>{x.name}</span></button></td>
+        {cols.map(t=>{const w=pick(x.id,t);return <td key={t}>{w?<Cell w={w}/>:<span className="mut sm">{x.services.includes(t)?'Not started':<span aria-label="No work">–</span>}</span>}</td>})}</tr>)}
+    </tbody></table></div>:<Empty title="No clients found" text={q?'Try another name or city.':'Clients come from the Customer list in ERPNext.'}/>}</div>
+    {start&&<StartMonth onClose={()=>setStart(false)}/>}
+  </>;
+}
+// Creates the recurring work for every package client in one go.
+function StartMonth({onClose}){
+  const{db,flows,createWork}=useApp();
+  const all=useMemo(()=>db.clients.flatMap(x=>x.services.map(t=>({x,t,period:periodsFor(t,x)[0]}))).filter(o=>!db.work.some(w=>w.client===o.x.id&&w.type===o.t&&w.period===o.period)),[]);
+  const[off,setOff]=useState([]);const on=all.filter((_,i)=>!off.includes(i));
+  return <Dialog title="Start December work" onClose={onClose} footer={<><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" disabled={!on.length} label={`Create ${on.length}`} onClick={()=>{createWork(on.map(o=>({type:o.t,client:o.x.id,period:o.period,due:dueFor(o.t,o.period),who:o.x.owner,rev:'huda'})));onClose()}}/></>}>
+    <p className="mut">{all.length?'These are in a client’s monthly package and have not been started.':'Everything in the monthly packages has been started.'}</p>
+    <div>{all.map((o,i)=><label className="check doc" key={i}><input type="checkbox" checked={!off.includes(i)} onChange={()=>setOff(off.includes(i)?off.filter(z=>z!==i):[...off,i])}/><span className="grow"><span className="med">{flows[o.t].name}, {o.period}</span><br/><span className="mut sm">{o.x.name}, due {fmt(dueFor(o.t,o.period))}</span></span><Avatar user={o.x.owner}/></label>)}</div>
+  </Dialog>;
+}
+function ClientPage(){
+  const{db,flows,route,manager}=useApp();const x=db.clients.find(z=>z.id===route.id);const[fin,setFin]=useState(false);
+  if(!x)return <Empty title="Client not found" text="It may have been removed or renamed."><Button label="Back to clients" onClick={()=>go('clients')}/></Empty>;
+  const all=db.work.filter(w=>w.client===x.id).sort(byDue),list=all.filter(w=>fin===isDone(w,flows));
+  const inv=db.invoices.filter(i=>i.client===x.id),owed=inv.filter(i=>!i.paid&&!i.draft).reduce((a,i)=>a+total(i),0);
+  return <><header className="top"><div className="row"><Button variant="ghost" icon="back" label="Back to clients" onClick={()=>go('clients')}/><h1 className="trunc">{x.name}</h1></div><NewButton preset={{client:x.id}}/></header>
+    <div className="scrollarea"><dl className="dl" style={{maxWidth:620}}><dt>Arabic name</dt><dd dir="auto" style={{textAlign:'left'}}>{x.ar}</dd><dt>Contact</dt><dd>{x.contact}</dd><dt>VAT period</dt><dd>{x.vat==='monthly'?'Monthly':'Quarterly'}</dd><dt>Package</dt><dd>{x.services.length?x.services.map(k=>flows[k].name).join(', '):'No monthly package'}{BILLING&&manager&&x.pkg>0&&`, ${sar(x.pkg)} a month`}</dd><dt>Accountant</dt><dd>{userOf(x.owner).name}</dd>{BILLING&&manager&&<><dt>Owes us</dt><dd className="num">{owed?sar(owed):'Nothing'}</dd></>}</dl>
+      <section className="group"><Tabs label="Work" value={fin} onChange={setFin} tabs={[[false,'Open work'],[true,'Finished']]}/>{list.map(w=><Item key={w.id} w={w} own/>)}{!list.length&&<Empty title={fin?'No finished work yet':'No open work'} text={fin?'Finished work is kept here.':'Start something for this client with New work.'}/>}</section>
+      {BILLING&&manager&&inv.length>0&&<section className="group"><header><h2>Invoices</h2></header><Invoices list={inv}/></section>}
+    </div></>;
+}
+const InvBadge=({i})=>i.draft?<Badge label="Draft"/>:i.paid?<Badge label="Paid" theme="green"/>:days(i.due)<0?<Badge label="Overdue" theme="red"/>:<Badge label="Unpaid" theme="amber"/>;
+const Invoices=({list,showClient})=>{const{client}=useApp();return <div className="tablewrap"><table style={{minWidth:640}}><thead><tr><th>Invoice</th>{showClient&&<th>Client</th>}<th>For</th><th>Due</th><th className="end">Total with VAT</th><th>Status</th></tr></thead><tbody>{list.map(i=><tr key={i.id}><td className="num sm">{i.id}</td>{showClient&&<td>{client(i.client).name}</td>}<td>{i.what}</td><td className="mut">{fmt(i.due)}</td><td className="end num">{sar(total(i))}</td><td><InvBadge i={i}/></td></tr>)}</tbody></table></div>};
+function Billing(){
+  const{db,flows,client,invoice,open}=useApp();const[tab,setTab]=useState('ready');
+  const ready=db.work.filter(w=>isDone(w,flows)&&w.bill!=='package'&&!w.inv);
+  const groups=[...new Set(ready.map(w=>w.client))].map(id=>[id,ready.filter(w=>w.client===id)]);
+  const month='Dec 2026',pk=db.clients.filter(x=>x.pkg>0);
+  const owed=db.invoices.filter(i=>!i.paid&&!i.draft).reduce((a,i)=>a+total(i),0);
+  return <><Top title="Billing"><span className="mut num">{sar(owed)} unpaid</span></Top>
+    <div className="types"><Tabs label="Billing" value={tab} onChange={setTab} tabs={[['ready','Ready to bill'],['pkg','Monthly packages'],['inv','Invoices']]}/></div>
+    <div className="scrollarea">
+      {tab==='ready'&&(groups.length?groups.map(([id,l])=>{const fee=l.reduce((a,w)=>a+w.fee,0),gov=l.reduce((a,w)=>a+w.gov,0);return <section className="group" key={id}><header style={{alignItems:'center'}}><h2 className="grow">{client(id).name}</h2><Button variant="solid" label="Create draft invoice" onClick={()=>invoice(id,l.map(w=>({id:w.id,t:titleOf(w,flows),fee:w.fee,gov:w.gov})))}/></header>
+        <div className="tablewrap"><table style={{minWidth:520}}><thead><tr><th>Finished work</th><th className="end" style={{width:130}}>Our fee</th><th className="end" style={{width:150}}>Government fee</th></tr></thead><tbody>{l.map(w=><tr key={w.id}><td><button className="cell" onClick={()=>open(w.id)}>{titleOf(w,flows)}</button></td><td className="end num">{sar(w.fee)}</td><td className="end num">{w.gov?sar(w.gov):'–'}</td></tr>)}<tr><td className="mut">15% VAT on our fee: <span className="num">{sar(fee*.15)}</span></td><td className="end mut">Total</td><td className="end num med">{sar(fee*1.15+gov)}</td></tr></tbody></table></div></section>})
+        :<Empty title="Nothing to bill" text="Finished work outside a monthly package shows up here."/>)}
+      {tab==='pkg'&&(pk.length?<div className="tablewrap"><table style={{minWidth:560}}><thead><tr><th>Client</th><th>Includes</th><th className="end">Per month</th><th className="end">{month}</th></tr></thead><tbody>{pk.map(x=>{const i=db.invoices.find(v=>v.client===x.id&&v.month===month);return <tr key={x.id}><td className="med">{x.name}</td><td className="mut">{x.services.map(k=>flows[k].name).join(', ')}</td><td className="end num">{sar(x.pkg)}</td><td className="end">{i?<InvBadge i={i}/>:<Button label="Create draft" onClick={()=>invoice(x.id,[{t:'Monthly package, '+month,fee:x.pkg,gov:0}],month)}/>}</td></tr>})}</tbody></table></div>:<Empty title="No monthly packages" text="Clients with a monthly price show up here."/>)}
+      {tab==='inv'&&(db.invoices.length?<Invoices list={db.invoices} showClient/>:<Empty title="No invoices yet" text="Invoices come from ERPNext."/>)}
+    </div></>;
+}
+function Flows(){
+  const{db,flows,commit,say}=useApp();const[k,setK]=useState('vat');const[nd,setNd]=useState('');const f=flows[k],last=f.stages.length-1;
+  const save=(ch,text)=>commit({...db,flows:{...flows,[k]:{...f,...ch}}},text);
+  const setSt=(i,ch)=>save({stages:f.stages.map((x,j)=>j===i?{...x,...ch}:x)});
+  const swap=(i,j)=>{const a=[...f.stages];[a[i],a[j]]=[a[j],a[i]];save({stages:a})};
+  const del=i=>{if(db.work.some(w=>w.type===k&&w.stage===f.stages[i].k))return say('Some work is in this step. Move it first.');save({stages:f.stages.filter((_,j)=>j!==i)},'Step removed')};
+  return <><Top title="Flows"/><div className="scrollarea"><div className="split">
+    <nav aria-label="Kinds of work">{Object.entries(flows).map(([id,x])=><button key={id} className="nav" aria-current={id===k} onClick={()=>setK(id)}><Tile type={id} name={x.icon} small/><span>{x.name}</span></button>)}</nav>
+    <div className="col" style={{gap:28}}>
+      <section><h2>Steps</h2><div style={{marginTop:6}}>
+        <div className="stage h"><span/><span>Step</span><span>Waiting on</span><span>To finish it</span><span/></div>
+        {f.stages.map((x,i)=><div className="stage" key={x.k}><span className="mut num">{i+1}</span><input className="in" aria-label={`Name of step ${i+1}`} value={x.name} onChange={e=>setSt(i,{name:e.target.value})}/>
+          {i<last?<><Select aria-label="Waiting on" value={x.on} onChange={v=>setSt(i,{on:v})} options={Object.entries(ON)}/><Select aria-label="To finish it" value={x.rule} onChange={v=>setSt(i,{rule:v})} options={Object.entries(RULES)}/>
+          <span className="row" style={{gap:0}}><Button variant="ghost" icon="up" label="Move up" disabled={!i} onClick={()=>swap(i,i-1)}/><Button variant="ghost" icon="down" label="Move down" disabled={i>=last-1} onClick={()=>swap(i,i+1)}/><Button variant="ghost" icon="x" label="Remove step" disabled={last<2} onClick={()=>del(i)}/></span></>:<span className="mut sm">Finished</span>}</div>)}
+      </div><div style={{marginTop:10}}><Button iconLeft="plus" label="Add step" onClick={()=>save({stages:[...f.stages.slice(0,last),s('s'+Date.now(),'New step'),f.stages[last]]})}/></div></section>
+      <section><h2>Documents to collect</h2><div style={{marginTop:6}}>{f.docs.map((d,i)=><div className="doc" key={i}><span className="grow">{d.n}</span><span style={{width:190,flex:'none'}}><Select aria-label={'Source of '+d.n} style={{width:'100%'}} value={d.src} onChange={v=>save({docs:f.docs.map((z,j)=>j===i?{...z,src:v}:z)})} options={[['client','Client sends it'],['portal','We fetch it from portal']]}/></span><Button variant="ghost" icon="x" label={'Remove '+d.n} onClick={()=>save({docs:f.docs.filter((_,j)=>j!==i)},'Document removed')}/></div>)}</div>
+        <form className="row" style={{marginTop:10}} onSubmit={e=>{e.preventDefault();if(nd.trim()){save({docs:[...f.docs,{n:nd.trim(),src:'client'}]});setNd('')}}}><input className="in" style={{maxWidth:260}} aria-label="New document" placeholder="Document name" value={nd} onChange={e=>setNd(e.target.value)}/><button className="btn subtle">Add</button></form></section>
+      <section><h2>Defaults</h2><dl className="dl"><dt>Due date</dt><dd>{f.due}</dd>{BILLING&&<><dt>Billing</dt><dd><Select aria-label="Billing" style={{maxWidth:260}} value={f.bill} onChange={v=>save({bill:v})} options={Object.entries(BILL)}/></dd></>}</dl><p className="mut sm" style={{marginTop:14}}>Changes to documents{BILLING&&' and billing'} apply to new work only. Changes to steps apply to all work.</p></section>
+    </div></div></div></>;
+}
+
+/* ---------- Task drawer ---------- */
+function Task({w}){
+  const{flows,client,route,me,patch,move,manager,say}=useApp();
+  const f=flows[w.type],i=idx(w,f),st=f.stages[i],fin=i===f.stages.length-1,nxt=f.stages[i+1],why=fin?'':blocked(w,st,me);
+  const[tab,setTab]=useState(w.docs.length?'docs':'details');const[ask,setAsk]=useState(false);const[note,setNote]=useState('');const[ret,setRet]=useState(null);
+  const close=()=>go(route.page,route.id);const hrs=w.time.reduce((a,t)=>a+t.h,0);
+  const setDoc=(n,v)=>patch(w.id,{docs:w.docs.map((d,j)=>j===n?{...d,st:v}:d)});
+  return <Dialog title={titleOf(w,flows)} className="drawer" onClose={close}>
+    <div className="dhead"><Tile type={w.type} name={f.icon}/><div className="grow"><h1>{titleOf(w,flows)} {w.urgent&&<Badge label="Urgent" theme="red"/>}</h1><p className="mut"><button className="mut" style={{textDecoration:'underline',textUnderlineOffset:3}} onClick={()=>go('clients',w.client)}>{client(w.client).name}</button> · <Due w={w} flows={flows}/></p></div><Button variant="ghost" icon="x" label="Close" onClick={close}/></div>
+    <ol className={'steps '+(fin?'fin':'')} aria-label={`Step ${i+1} of ${f.stages.length}`}>{f.stages.map((x,j)=><li key={x.k} className={j<i?'done':j===i?'now':''} aria-current={j===i?'step':undefined}>{x.name}</li>)}</ol>
+    <section className="next">
+      <div className="row"><div className="grow"><h2>{st.name}</h2><p className="mut sm">{fin?'Finished'+(w.ref?`, reference ${w.ref}`:''):`Step ${i+1} of ${f.stages.length}`+(st.on!=='us'?`, waiting on ${ON[st.on].toLowerCase()}`:`, with ${userOf(turn(w,flows)).name}`)}</p><p className="mut sm around">{[i>0&&'Before: '+f.stages[i-1].name,nxt&&'After: '+nxt.name].filter(Boolean).join('. ')}</p></div>
+        {i>0&&st.rule!=='review'&&<Button variant="ghost" label="Go back" onClick={()=>move(w,f.stages[i-1].k)}/>}</div>
+      {!fin&&<>
+        {st.rule==='docs'&&<div className="row wrap"><span className="grow">{missing(w).length?`${missing(w).length} of ${w.docs.length} documents missing`:'All documents are in'}</span>{missing(w).length>0&&<Button label="Write request" iconLeft="copy" onClick={()=>setAsk(true)}/>}</div>}
+        {st.rule==='approval'&&<label className="check"><input type="checkbox" checked={w.approved} onChange={e=>patch(w.id,{approved:e.target.checked},e.target.checked?'Recorded client approval':'Removed client approval')}/>The client has approved this</label>}
+        {st.rule==='ref'&&<Field label="Reference number from the portal"><input className="in" value={w.ref} onChange={e=>patch(w.id,{ref:e.target.value})}/></Field>}
+        {st.rule==='fee'&&<Field label="Government fee (SAR)"><input className="in" type="number" min="0" inputMode="decimal" value={w.gov||''} onChange={e=>patch(w.id,{gov:Math.max(0,+e.target.value)})}/></Field>}
+        {ret!==null&&<Field label="What needs to be fixed?"><textarea className="in" rows="2" autoFocus value={ret} onChange={e=>setRet(e.target.value)}/></Field>}
+        <div className="row wrap">{st.rule==='review'?(why?<p className="mut">{why}.</p>:ret===null?<><Button size="md" variant="solid" label="Approve" onClick={()=>move(w,nxt.k,'Approved the review')}/><Button size="md" label="Send back" onClick={()=>setRet('')}/></>:<><Button size="md" variant="solid" label="Send back" disabled={!ret.trim()} onClick={()=>{move(w,f.stages[Math.max(0,i-1)].k,'Sent back: '+ret.trim());setRet(null)}}/><Button size="md" label="Cancel" onClick={()=>setRet(null)}/></>)
+          :<><Button size="md" variant="solid" disabled={!!why} label={i+1===f.stages.length-1?`Finish: ${nxt.name.toLowerCase()}`:`Next: ${nxt.name}`} onClick={()=>move(w,nxt.k)}/>{why&&st.rule!=='docs'&&<span className="mut sm">{why}</span>}</>}</div>
+      </>}
+    </section>
+    <div style={{padding:'0 20px'}}><Tabs label="Work details" value={tab} onChange={setTab} tabs={[...(w.docs.length?[['docs',`Documents ${w.docs.length-missing(w).length}/${w.docs.length}`]]:[]),['details','Details'],['time',`Time ${hrs?hrs+' h':''}`],['log','Activity']]}/></div>
+    <div className="dscroll">
+      {tab==='docs'&&w.docs.map((d,n)=><div className="doc" key={n}><span className="grow">{d.n}{d.src==='portal'&&<><br/><span className="mut sm">We can fetch this from the portal</span></>}</span><Select aria-label={'Status of '+d.n} value={d.st} onChange={v=>setDoc(n,v)} options={['Pending','Partial','Received','Not required']}/></div>)}
+      {tab==='details'&&<dl className="dl"><dt>Assigned to</dt><dd><Select aria-label="Assigned to" value={w.who} onChange={v=>v===w.rev?say('The reviewer must be someone else'):patch(w.id,{who:v},'Assigned to '+userOf(v).name)} options={USERS.map(u=>[u.id,u.name])}/></dd>
+        <dt>Reviewer</dt><dd><Select aria-label="Reviewer" value={w.rev} onChange={v=>v===w.who?say('The reviewer must be someone else'):patch(w.id,{rev:v},'Reviewer is now '+userOf(v).name)} options={USERS.map(u=>[u.id,u.name])}/></dd>
+        <dt>Due date</dt><dd><input className="in" type="date" aria-label="Due date" value={w.due} onChange={e=>e.target.value&&patch(w.id,{due:e.target.value},'Due date changed to '+fmt(e.target.value))}/></dd>
+        <dt>Urgent</dt><dd><label className="check"><input type="checkbox" checked={w.urgent} onChange={e=>patch(w.id,{urgent:e.target.checked})}/>Mark as urgent</label></dd>
+        {w.period&&<><dt>Period</dt><dd>{w.period}</dd></>}{w.ref&&<><dt>Reference</dt><dd>{w.ref}</dd></>}
+        {BILLING&&<><dt>Billing</dt><dd>{BILL[w.bill]}{w.inv&&`, on ${w.inv}`}</dd></>}
+        {BILLING&&manager&&w.bill!=='package'&&<><dt>Our fee (SAR)</dt><dd><input className="in" type="number" min="0" aria-label="Our fee in SAR" disabled={!!w.inv} value={w.fee||''} onChange={e=>patch(w.id,{fee:Math.max(0,+e.target.value)})}/></dd></>}
+        {w.gov>0&&<><dt>Government fee</dt><dd className="num">{sar(w.gov)}</dd></>}<dt>ERPNext task</dt><dd className="num mut">{w.id}</dd></dl>}
+      {tab==='time'&&<TimeTab w={w}/>}
+      {tab==='log'&&<><form className="col" style={{paddingTop:14,gap:8}} onSubmit={e=>{e.preventDefault();if(note.trim()){patch(w.id,{},note.trim());setNote('')}}}><textarea className="in" rows="2" aria-label="Comment" placeholder="Write a comment" value={note} onChange={e=>setNote(e.target.value)}/><div><button className="btn subtle" disabled={!note.trim()}>Add comment</button></div></form>
+        <ul className="logl" style={{marginTop:8}}>{[...w.log].reverse().map((l,n)=><li key={n}><Avatar user={l.u}/><div><p>{l.x}</p><p className="mut sm">{userOf(l.u).name}, {fmt(l.d)}</p></div></li>)}</ul></>}
+    </div>
+    {ask&&<Request w={w} onClose={()=>setAsk(false)}/>}
+  </Dialog>;
+}
+function TimeTab({w}){
+  const{patch,me}=useApp();const[h,setH]=useState('');const[n,setN]=useState('');
+  return <><form className="row wrap" style={{paddingTop:14}} onSubmit={e=>{e.preventDefault();if(+h>0){patch(w.id,{time:[...w.time,{u:me.id,h:+h,d:TODAY,n:n.trim()||'Work'}]});setH('');setN('')}}}><input className="in" style={{width:80}} type="number" min="0.25" step="0.25" aria-label="Hours" placeholder="Hours" value={h} onChange={e=>setH(e.target.value)}/><input className="in grow" style={{width:'auto'}} aria-label="What you did" placeholder="What you did" value={n} onChange={e=>setN(e.target.value)}/><button className="btn subtle" disabled={!(+h>0)}>Add time</button></form>
+    <ul className="logl" style={{marginTop:8}}>{[...w.time].reverse().map((t,i)=><li key={i}><Avatar user={t.u}/><div><p><span className="med num">{t.h} h</span> {t.n}</p><p className="mut sm">{userOf(t.u).name}, {fmt(t.d)}</p></div></li>)}</ul>{!w.time.length&&<p className="mut" style={{paddingTop:12}}>No time recorded yet.</p>}</>;
+}
+// Turns the missing documents into a message to paste into WhatsApp or email.
+function Request({w,onClose}){
+  const{flows,client,patch,say}=useApp();const m=missing(w),a=m.filter(d=>d.src==='client'),b=m.filter(d=>d.src==='portal');
+  const[t,setT]=useState(()=>`Dear ${client(w.client).contact.split(',')[0]},\n\nWe still need these for ${titleOf(w,flows)}:\n${a.map((d,i)=>`${i+1}. ${d.n}`).join('\n')}${b.length?`\n\nThese we can collect ourselves if you give us portal access:\n${b.map(d=>'- '+d.n).join('\n')}`:''}\n\nPlease send them by ${fmt(add(TODAY,3))}.\n\nThank you,\nSixty World`);
+  const ref=useRef();
+  const copy=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){ref.current.select();document.execCommand('copy')}patch(w.id,{},'Copied a request for '+m.length+' missing documents');say('Message copied');onClose()};
+  return <Dialog title="Request missing documents" onClose={onClose} footer={<><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" label="Copy message" onClick={copy}/></>}><textarea ref={ref} className="in" rows="15" aria-label="Message" value={t} onChange={e=>setT(e.target.value)}/></Dialog>;
+}
+function NewWork({preset,onClose}){
+  const{db,flows,createWork,manager,me,route}=useApp();
+  const init=t=>{const cl=db.clients.find(x=>x.id===(preset.client||(db.clients[0]||{}).id));const pe=periodsFor(t,cl)[0]||'';return{type:t,client:cl?cl.id:'',period:pe,due:dueFor(t,pe),who:t==='gr'?'joseph':cl?cl.owner:me.id,subject:'',fee:0}};
+  const[o,setO]=useState(()=>init(preset.type||'vat'));const set=ch=>setO({...o,...ch});
+  const cl=db.clients.find(x=>x.id===o.client),per=periodsFor(o.type,cl),named=!per.length;
+  const dup=!named&&db.work.some(w=>w.client===o.client&&w.type===o.type&&w.period===o.period);
+  const bad=!o.client?'Add a client in ERPNext first.':named&&!o.subject.trim()?'Give it a name.':dup?'This client already has this work for the same period.':'';
+  const save=()=>{const[w]=createWork([{...o,subject:o.subject.trim(),rev:o.who==='huda'?'nadia':'huda'}]);onClose();go(route.page,route.id,w.id)};
+  return <Dialog title="New work" onClose={onClose} footer={<><span className="grow mut sm" style={{alignSelf:'center'}}>{bad}</span><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" label="Create" disabled={!!bad} onClick={save}/></>}>
+    <div className="pick" role="group" aria-label="Kind of work">{Object.entries(flows).map(([k,f])=><button type="button" key={k} aria-pressed={o.type===k} onClick={()=>{const n=init(k),x=db.clients.find(z=>z.id===o.client);const pe=periodsFor(k,x)[0]||'';setO({...n,client:o.client,period:pe,due:dueFor(k,pe),who:k==='gr'?'joseph':x?x.owner:me.id})}}><Tile type={k} name={f.icon} small/>{f.name}</button>)}</div>
+    <Field label="Client"><Select value={o.client} onChange={v=>{const x=db.clients.find(z=>z.id===v),pe=periodsFor(o.type,x)[0]||'';set({client:v,period:pe,due:dueFor(o.type,pe),who:o.type==='gr'?'joseph':x.owner})}} options={db.clients.map(x=>[x.id,x.name])}/></Field>
+    {named?<Field label={o.type==='gr'?'Service and employee':'What needs doing'}><input className="in" value={o.subject} placeholder={o.type==='gr'?'Iqama renewal, employee name':''} onChange={e=>set({subject:e.target.value})}/></Field>
+      :<Field label="Period"><Select value={o.period} onChange={v=>set({period:v,due:dueFor(o.type,v)})} options={per}/></Field>}
+    <div className="two"><Field label="Assigned to"><Select value={o.who} onChange={v=>set({who:v})} options={USERS.map(u=>[u.id,u.name])}/></Field><Field label="Due date"><input className="in" type="date" value={o.due} onChange={e=>e.target.value&&set({due:e.target.value})}/></Field></div>
+    {BILLING&&manager&&flows[o.type].bill!=='package'&&<Field label="Our fee before VAT (SAR)"><input className="in" type="number" min="0" value={o.fee||''} onChange={e=>set({fee:Math.max(0,+e.target.value)})}/></Field>}
+    <p className="mut sm">{flows[o.type].stages.map(x=>x.name).join(' → ')}</p>
+  </Dialog>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
