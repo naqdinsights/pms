@@ -38,7 +38,7 @@
   --amber:oklch(.86 .1 84); --amber-b:oklch(.32 .06 60);
   --green:oklch(.83 .11 155); --green-b:oklch(.3 .05 160);
   --blue:oklch(.82 .09 245); --blue-b:oklch(.31 .07 252);
-  --ring:#5a5a5a; --shade:#000a; --sh-sm:none; --sh-xl:0 0 0 1px oklch(.341 0 0);
+  --f-amber:oklch(.74 .14 72); --ring:#5a5a5a; --shade:#000a; --sh-sm:none; --sh-xl:0 0 0 1px oklch(.341 0 0);
 }
 /* ---------- 2. Base ---------- */
 *{box-sizing:border-box;min-width:0;scrollbar-width:thin;scrollbar-color:var(--line3) transparent}
@@ -80,8 +80,7 @@ select.in{appearance:none;padding-inline-end:24px;text-overflow:ellipsis;backgro
 .check{display:flex;gap:8px;align-items:center;cursor:pointer}.check input{width:15px;height:15px;accent-color:var(--solid);margin:0;flex:none}
 dialog{border:0;padding:0;color:inherit;background:var(--surface);box-shadow:var(--sh-xl)}dialog::backdrop{background:var(--shade)}
 dialog.modal{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border-radius:12px;margin:auto}
-dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(600px,100vw);max-width:none}
-dialog.drawer[open]{display:flex;flex-direction:column;animation:in .16s ease-out}@keyframes in{from{transform:translateX(24px);opacity:0}}
+dialog[open]{animation:in .14s ease-out}@keyframes in{from{transform:translateY(8px)}}
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 12px}.dbody{padding:4px 20px 20px;display:grid;gap:14px}.dfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
 .toast{position:fixed;inset:auto auto 24px 50%;transform:translateX(-50%);margin:0;border:0;background:oklch(.24 0 0);color:#fff;border-radius:10px;padding:10px 14px;max-width:calc(100vw - 32px);box-shadow:var(--sh-xl)}
 .toast button{text-decoration:underline;margin-left:12px;color:#fff}
@@ -109,7 +108,7 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:in .16s ease-ou
 .lane{flex:1 0 152px;max-width:320px;background:var(--g1);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:8px;overflow:hidden auto}.lane.over{outline:2px solid var(--ring)}
 .lane>header{display:flex;gap:6px;padding:3px 4px;align-items:baseline}
 .cardx{cursor:pointer;display:grid;gap:7px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px;box-shadow:var(--sh-sm)}.cardx:hover{border-color:var(--line3)}:root[data-theme=dark] .cardx{background:var(--g2)}
-/* task drawer */
+/* step bar */
 .steps{display:flex;gap:4px;padding:4px 20px 0}.steps li{flex:1;font-size:12px;line-height:1.3;color:var(--ink5);overflow-wrap:break-word}.steps li::before{content:"";display:block;height:4px;border-radius:9px;background:var(--g4);margin-bottom:6px}.steps li.done::before{background:var(--f-green)}.steps li.now::before{background:var(--f-blue)}.steps li.now{color:var(--ink);font-weight:500}.around{display:none}
 /* filters, workload */
 .fmenu{position:relative}.fmenu .btn[aria-expanded=true]{border-color:var(--line3)}.fmenu .btn.on{border-color:var(--solid);color:var(--blue);background:var(--blue-b)}
@@ -151,6 +150,36 @@ dialog.drawer[open]{display:flex;flex-direction:column;animation:in .16s ease-ou
   .stage{grid-template-columns:20px 1fr 1fr;padding:12px 0}.stage.h{display:none}.stage>:nth-child(2){grid-column:2/4}.stage>:nth-child(3){grid-column:2}.stage>:nth-child(5){grid-column:2/4}
   .lane{flex-basis:70vw}.steps li{font-size:0}.around{display:block}.bar{position:relative}.fmenu{position:static}.fpop{left:16px;right:16px;width:auto;top:calc(100% - 4px)}.fpop .check{min-height:42px}.load{grid-template-columns:22px 92px minmax(0,1fr) 104px}.load .end{white-space:nowrap}.dl{grid-template-columns:96px minmax(0,1fr)}
 }
+/* ---------- 5. Dashboard, charts, calendar, client, task window ---------- */
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;align-items:start}.dash.client,.dash:has(>.tight>.tabs){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.cards{display:grid;gap:16px;padding-top:22px}.card{border:1px solid var(--line2);border-radius:12px;padding:14px}.card>header{padding-bottom:10px;min-height:28px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding-top:18px}.stat{border:1px solid var(--line2);border-radius:12px;padding:10px 14px}.stat:hover{background:var(--g1)}.stat b{display:block;font-size:24px;font-weight:600;line-height:1.3}
+.tight .item{grid-template-columns:26px minmax(0,1fr) auto 22px}.tight :is(.c-client,.c-stage){display:none}.tight .item .sub{display:block!important}.item .row{overflow:hidden}.tight .group:first-child .item:last-child{border-bottom:1px solid var(--line)}
+.offer{display:flex;align-items:center;gap:8px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.blue:is(i){background:var(--f-blue)}.red:is(i){background:var(--f-red)}
+.cols{display:flex;align-items:flex-end;height:134px}.colx{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;border-radius:6px}.colx:hover{background:var(--g1)}.colx i{display:block;width:min(20px,70%);border-radius:4px 4px 0 0}.colx .lab{font-size:12px;border-top:1px solid var(--line3);width:100%;text-align:center;padding-top:4px}.colx:first-child{margin-right:8px}
+[data-tip]{position:relative}[data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);left:0;z-index:9;white-space:pre;background:oklch(.24 0 0);color:#fff;font:420 12px/1.5 Inter,sans-serif;padding:6px 9px;border-radius:7px;pointer-events:none;max-width:260px;overflow:hidden;text-overflow:ellipsis}.colx.r[data-tip]::after{left:auto;right:0}.colx[data-tip]:is(:hover,:focus-visible)::after{bottom:60%}
+.hbar{display:grid;grid-template-columns:148px minmax(0,1fr) 28px;gap:10px;align-items:center;width:calc(100% + 12px);min-height:32px;margin:0 -6px;padding:0 6px;border-radius:8px}.hbar:hover,.entryrow:hover,.linkrow:hover{background:var(--g2)}.track i{display:block;height:10px;border-radius:0 4px 4px 0}
+.load{width:calc(100% + 12px)}.seg2 i{height:10px}
+.entryrow{display:grid;grid-template-columns:minmax(0,1fr) auto 104px;gap:12px;align-items:center;width:calc(100% + 12px);min-height:34px;margin:0 -6px;padding:0 6px;border-radius:8px}.entryrow .badge{justify-self:end}
+.linkrow{display:flex;justify-content:space-between;align-items:center;width:calc(100% + 12px);min-height:34px;margin:0 -6px;padding:0 6px;border-radius:8px}
+.strip{display:flex;gap:2px;flex:none}.strip i{width:8px;height:14px;border-radius:2px;background:var(--g3)}.strip .ok{background:var(--f-green)}.strip .no{background:var(--f-red)}.strip .now{background:none;box-shadow:inset 0 0 0 1px var(--line3)}
+.entry{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;padding-top:16px}.entrycl{display:grid;gap:5px;width:100%;padding:9px 10px;border-radius:9px}.entrycl:hover{background:var(--g1)}.entrycl[aria-current=true]{background:var(--g2)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal>span{text-align:center}.cal button{min-height:58px;border:1px solid var(--line2);border-radius:9px;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between}.cal button:hover:enabled{border-color:var(--ink4)}.cal small{font-size:11px;line-height:1.2}.cal .off{background:var(--g1);color:var(--ink5)}.cal .ok{background:var(--green-b);border-color:transparent;color:var(--green)}.cal .no{background:var(--red-b);border-color:transparent;color:var(--red)}.cal .last{border-color:var(--f-green);box-shadow:inset 0 0 0 1px var(--f-green)}.cal .now .num{font-weight:700;text-decoration:underline;text-underline-offset:3px}.cal button:disabled{cursor:default;color:var(--ink4);border-color:var(--line)}
+.copy{display:flex;align-items:center;gap:2px}.copy>:first-child{overflow-wrap:anywhere}.copy a{color:var(--blue);text-decoration:none}.copy a:hover{text-decoration:underline}.copy .btn{height:24px;width:24px;color:var(--ink5)}.copy .btn svg{width:14px;height:14px}.card .dl{padding-top:0}
+.login{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.notice{background:var(--amber-b);color:var(--amber);border-radius:9px;padding:9px 12px;font-size:13px}.notice .btn{color:var(--ink)}
+.people{display:grid;gap:4px}.people button{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line2);border-radius:9px;line-height:1.35}.people button[aria-pressed=true]{border-color:var(--solid);box-shadow:inset 0 0 0 1px var(--solid)}
+.swatch{border-radius:9px;padding:3px;display:flex}.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--solid)}.gone{padding:16px 8px 0}
+.link{color:inherit;text-decoration:underline;text-underline-offset:3px}.who{padding:6px;border-radius:8px;width:100%}.who:hover{background:var(--g3)}
+dialog.broad{width:min(680px,calc(100vw - 32px))}.dbody h3{margin-bottom:-6px;padding-top:4px}
+dialog.task{width:min(960px,calc(100vw - 48px));height:min(700px,calc(100dvh - 48px));max-width:none;max-height:none;margin:auto;border-radius:14px;overflow:hidden}dialog.task[open]{display:flex;flex-direction:column}
+.task .dhead{justify-content:flex-start;padding-bottom:10px}.task .steps{padding-bottom:14px}.tbody{flex:1;display:grid;grid-template-columns:190px minmax(0,1fr);border-top:1px solid var(--line);min-height:0}.tnav{background:var(--sidebar);border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.task .dscroll{padding:16px 20px 24px;display:block}.task .next{margin:0 0 6px}.task .notice{margin-bottom:12px}.facts{grid-template-columns:110px minmax(0,1fr) 110px minmax(0,1fr);gap:12px 14px}.dfoot{align-items:center;flex:none}.pager{gap:0}
+@media(max-width:1000px){.dash,.dash.client,.dash:has(>.tight>.tabs){grid-template-columns:minmax(0,1fr)}.entry{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.facts{grid-template-columns:110px minmax(0,1fr)}}
+@media(max-width:760px){
+  .wide{display:none}.next .wrap>.grow{flex:1 1 100%}.side>.nav>.phone{font-size:11px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.offer{flex-wrap:wrap}.offer>.grow{flex:1 1 calc(100% - 50px)}.entryrow{grid-template-columns:minmax(0,1fr) 104px}.entryrow .strip{display:none}.hbar{grid-template-columns:120px minmax(0,1fr) 24px;min-height:40px}.cal{gap:3px}.cal button{min-height:46px;padding:4px}.cal small{display:none}.two{grid-template-columns:minmax(0,1fr)}.copy .btn{min-height:32px;width:32px}
+  dialog.task{width:100vw;height:100dvh;border-radius:0;margin:0}.tbody{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.tnav{flex-direction:row;border:0;border-bottom:1px solid var(--line);padding:6px 12px;overflow-x:auto}.tnav .nav{flex-direction:row;flex:none;width:auto;height:36px;padding:0 10px;font-size:14px}.tnav .nav .n{position:static;margin:0}.pager .num{display:none}.task .dhead{gap:4px;padding:12px 12px 8px 16px}.task .dhead .tile{margin-right:6px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -180,29 +209,27 @@ const ON={us:'Our team',client:'Client',auditor:'Auditor',authority:'Authority'}
 const RULES={none:'Nothing',docs:'All documents received',review:'Reviewer approves',approval:'Client approval recorded',ref:'Reference number entered',fee:'Government fee entered'};
 const s=(k,name,on='us',rule='none')=>({k,name,on,rule});
 const c=n=>({n,src:'client'}), p=n=>({n,src:'portal'}); // p = we can fetch it ourselves with portal access
+// hue: tile colour. repeat: month, vat (client's VAT period), year or once. due: eom = last day of next month, end/today = n days after. daily: has daily entry.
 const FLOWS={
-  vat:{name:'VAT return',icon:'percent',due:'Last day of the month after the period',bill:'package',
+  vat:{name:'VAT return',icon:'percent',hue:'blue',repeat:'vat',due:{m:'eom',n:30},bill:'package',
     stages:[s('collect','Collect documents','client','docs'),s('prepare','Prepare return'),s('review','Review','us','review'),s('approve','Client approval','client','approval'),s('file','File with ZATCA','us','ref'),s('done','Filed')],
     docs:[c('Sales register'),c('Purchase register'),c('Bank statement'),c('Import report (FASAH)'),c('Previous VAT return')]},
-  books:{name:'Bookkeeping',icon:'book',due:'15th of the next month',bill:'package',
+  books:{name:'Bookkeeping',icon:'book',hue:'green',repeat:'month',due:{m:'end',n:15},daily:true,bill:'package',
     stages:[s('collect','Collect documents','client','docs'),s('entry','Post entries'),s('recon','Reconcile bank'),s('review','Review','us','review'),s('report','Send report'),s('done','Closed')],
     docs:[c('Sales invoices'),c('Purchase invoices'),c('Expense bills'),c('Bank statement'),c('Cash record')]},
-  payroll:{name:'Payroll',icon:'users',due:'Last day of the month',bill:'package',
-    stages:[s('collect','Get attendance','client','docs'),s('prepare','Prepare payroll'),s('approve','Client approval','client','approval'),s('upload','Upload to Mudad','us','ref'),s('gosi','Check GOSI'),s('done','Done')],
-    docs:[c('Attendance sheet'),c('New joiners and leavers'),p('GOSI employee list'),p('Mudad wage file')]},
-  audit:{name:'Audit',icon:'clipboard',due:'31 March after year end',bill:'fixed',
+  audit:{name:'Audit',icon:'clipboard',hue:'orange',repeat:'year',due:{m:'end',n:90},bill:'fixed',
     stages:[s('collect','Collect documents','client','docs'),s('accounts','Prepare accounts'),s('review','Review','us','review'),s('auditor','With auditor','auditor'),s('queries','Answer queries'),s('sign','Client signs','client','approval'),s('done','Report issued')],
     docs:[c('CR'),c('VAT registration'),c('VAT returns (4 quarters)'),c('Bank statement'),c('Bank confirmation'),c('Purchase register'),c('Sales register'),p('Rent contract'),p('GOSI receipts'),p('EOSB working'),c('Fixed assets'),c('Debtors statement'),c('Creditors statement'),c('Stock register and value'),c('Zakat certificate'),c('Previous audit report'),c('Loan schedule'),p('Mudad'),p('Qiwa')]},
-  zakat:{name:'Zakat and tax',icon:'landmark',due:'30 April after year end',bill:'fixed',
+  zakat:{name:'Zakat and tax',icon:'landmark',hue:'teal',repeat:'year',due:{m:'end',n:120},bill:'fixed',
     stages:[s('collect','Collect documents','client','docs'),s('compute','Prepare FS and computation'),s('review','Review','us','review'),s('approve','Client approval','client','approval'),s('file','File with ZATCA','us','ref'),s('done','Certificate received')],
     docs:[c('Fixed assets'),c('Debtors statement'),c('Creditors statement'),c('Loan schedule'),c('Rent payment details'),p('GOSI receipts'),p('Mudad'),p('Qiwa')]},
-  notice:{name:'ZATCA notice',icon:'alert',due:'Date on the notice',bill:'fixed',
+  notice:{name:'ZATCA notice',icon:'alert',hue:'pink',repeat:'year',due:{m:'today',n:30},bill:'fixed',
     stages:[s('read','Read notice'),s('collect','Gather documents','client','docs'),s('draft','Draft reply'),s('review','Review','us','review'),s('submit','Submit to ZATCA','us','ref'),s('decision','Awaiting decision','authority'),s('done','Closed')],
     docs:[c('Copy of the notice'),c('Trial balance'),c('Related-party ledger'),c('Foreign purchases analysis'),c('Government fees statement'),p('GOSI and salary reconciliation'),c('Cost of sales statement')]},
-  gr:{name:'Government service',icon:'stamp',due:'14 days from request',bill:'service',
+  gr:{name:'Government service',icon:'stamp',hue:'cyan',repeat:'once',due:{m:'today',n:14},who:'joseph',bill:'service',
     stages:[s('collect','Collect documents','client','docs'),s('fee','Pay government fee','client','fee'),s('submit','Submit on portal','us','ref'),s('process','With authority','authority'),s('done','Handed over')],
     docs:[c('Iqama copy'),c('Passport copy'),c('Medical insurance'),p('Qiwa contract')]},
-  general:{name:'General task',icon:'check',due:'Set by you',bill:'package',
+  general:{name:'General task',icon:'check',hue:'',repeat:'once',due:{m:'today',n:7},bill:'package',
     stages:[s('todo','To do'),s('doing','Doing'),s('review','Review','us','review'),s('done','Done')],docs:[]},
 };
 // Billing is switched off for now (owner, 24 Dec 2026). Set to true to bring back the Billing page, prices and invoices.
@@ -210,14 +237,30 @@ const BILLING=false;
 const BILL={package:'Monthly package',fixed:'Fixed fee',service:'Fee plus government charges'};
 
 const CLIENTS=[
-  {id:'C1',name:'Najd Fresh Foods Co.',ar:'شركة نجد للأغذية الطازجة',city:'Riyadh',vat:'monthly',pkg:3500,services:['vat','books','payroll'],owner:'bilal',contact:'Faisal, owner'},
-  {id:'C2',name:'Red Coral Contracting',ar:'المرجان الأحمر للمقاولات',city:'Jeddah',vat:'quarterly',pkg:4200,services:['vat','books','payroll'],owner:'reem',contact:'Samir, finance'},
-  {id:'C3',name:'Tuwaiq Medical Supplies',ar:'طويق للمستلزمات الطبية',city:'Riyadh',vat:'quarterly',pkg:2500,services:['vat','books'],owner:'bilal',contact:'Dr. Lina, partner'},
-  {id:'C4',name:'Sahab Logistics',ar:'سحاب للخدمات اللوجستية',city:'Dammam',vat:'monthly',pkg:5000,services:['vat','books','payroll'],owner:'reem',contact:'Imran, operations'},
-  {id:'C5',name:'Marjan Stationery Est.',ar:'مؤسسة مرجان للقرطاسية',city:'Jeddah',vat:'quarterly',pkg:2000,services:['vat'],owner:'reem',contact:'Yousef, owner'},
-  {id:'C6',name:'Qimam Electrical Trading',ar:'قمم للتجارة الكهربائية',city:'Al Khobar',vat:'quarterly',pkg:0,services:[],owner:'bilal',contact:'Tariq, manager'},
-  {id:'C7',name:'Dar Al Bahar Restaurants',ar:'مطاعم دار البحار',city:'Jeddah',vat:'quarterly',pkg:2800,services:['vat','payroll'],owner:'bilal',contact:'Rana, accounts'},
-  {id:'C8',name:'Wadi Print House',ar:'وادي للطباعة',city:'Riyadh',vat:'quarterly',pkg:0,services:[],owner:'reem',contact:'Adel, owner'},
+  {id:'C1',name:'Najd Fresh Foods Co.',ar:'شركة نجد للأغذية الطازجة',city:'Riyadh',vat:'monthly',pkg:3500,services:['vat','books'],owner:'bilal',contact:'Faisal, owner',
+    phone:'+966 00 000 0001',email:'accounts@client1.example',wa:'120363000000000001@g.us',address:'Al Olaya, Building 1',cr:'1010000001',vatno:'300000001000003',upto:'2026-12-23',entries:[{u:'bilal',d:'2026-12-23',upto:'2026-12-23'}],seen:[],
+    logins:[{id:'L11',portal:'ZATCA',user:'sample-user-1',pass:'sample-only-1',note:'Code goes to the owner'},{id:'L12',portal:'Qiwa',user:'sample-qiwa-1',pass:'sample-only-1',note:''}]},
+  {id:'C2',name:'Red Coral Contracting',ar:'المرجان الأحمر للمقاولات',city:'Jeddah',vat:'quarterly',pkg:4200,services:['vat','books'],owner:'reem',contact:'Samir, finance',
+    phone:'+966 00 000 0002',email:'accounts@client2.example',wa:'120363000000000002@g.us',address:'Al Rawdah, Building 2',cr:'1010000002',vatno:'300000002000003',upto:'2026-12-15',entries:[{u:'reem',d:'2026-12-15',upto:'2026-12-15'}],seen:[],
+    logins:[{id:'L21',portal:'ZATCA',user:'sample-user-2',pass:'sample-only-2',note:'Code goes to the owner'},{id:'L22',portal:'Qiwa',user:'sample-qiwa-2',pass:'sample-only-2',note:''}]},
+  {id:'C3',name:'Tuwaiq Medical Supplies',ar:'طويق للمستلزمات الطبية',city:'Riyadh',vat:'quarterly',pkg:2500,services:['vat','books'],owner:'bilal',contact:'Dr. Lina, partner',
+    phone:'+966 00 000 0003',email:'accounts@client3.example',wa:'120363000000000003@g.us',address:'Al Malaz, Building 3',cr:'1010000003',vatno:'300000003000003',upto:'2026-12-21',entries:[{u:'bilal',d:'2026-12-21',upto:'2026-12-21'}],seen:[],
+    logins:[{id:'L31',portal:'ZATCA',user:'sample-user-3',pass:'sample-only-3',note:'Code goes to the owner'},{id:'L32',portal:'Qiwa',user:'sample-qiwa-3',pass:'sample-only-3',note:''}]},
+  {id:'C4',name:'Sahab Logistics',ar:'سحاب للخدمات اللوجستية',city:'Dammam',vat:'monthly',pkg:5000,services:['vat','books'],owner:'reem',contact:'Imran, operations',
+    phone:'+966 00 000 0004',email:'accounts@client4.example',wa:'120363000000000004@g.us',address:'Port Road, Building 4',cr:'1010000004',vatno:'300000004000003',upto:'2026-12-22',entries:[{u:'reem',d:'2026-12-22',upto:'2026-12-22'}],seen:[],
+    logins:[{id:'L41',portal:'ZATCA',user:'sample-user-4',pass:'sample-only-4',note:'Code goes to the owner'},{id:'L42',portal:'Qiwa',user:'sample-qiwa-4',pass:'sample-only-4',note:''}]},
+  {id:'C5',name:'Marjan Stationery Est.',ar:'مؤسسة مرجان للقرطاسية',city:'Jeddah',vat:'quarterly',pkg:2000,services:['vat'],owner:'reem',contact:'Yousef, owner',
+    phone:'+966 00 000 0005',email:'accounts@client5.example',wa:'120363000000000005@g.us',address:'Al Balad, Building 5',cr:'1010000005',vatno:'300000005000003',upto:'',entries:[],seen:[],
+    logins:[]},
+  {id:'C6',name:'Qimam Electrical Trading',ar:'قمم للتجارة الكهربائية',city:'Al Khobar',vat:'quarterly',pkg:0,services:[],owner:'bilal',contact:'Tariq, manager',
+    phone:'+966 00 000 0006',email:'accounts@client6.example',wa:'120363000000000006@g.us',address:'Al Aqrabiyah, Building 6',cr:'1010000006',vatno:'300000006000003',upto:'',entries:[],seen:[],
+    logins:[]},
+  {id:'C7',name:'Dar Al Bahar Restaurants',ar:'مطاعم دار البحار',city:'Jeddah',vat:'quarterly',pkg:2800,services:['vat'],owner:'bilal',contact:'Rana, accounts',
+    phone:'+966 00 000 0007',email:'accounts@client7.example',wa:'120363000000000007@g.us',address:'Corniche, Building 7',cr:'1010000007',vatno:'300000007000003',upto:'',entries:[],seen:[],
+    logins:[]},
+  {id:'C8',name:'Wadi Print House',ar:'وادي للطباعة',city:'Riyadh',vat:'quarterly',pkg:0,services:[],owner:'reem',contact:'Adel, owner',
+    phone:'+966 00 000 0008',email:'accounts@client8.example',wa:'120363000000000008@g.us',address:'As Sulimaniyah, Building 8',cr:'1010000008',vatno:'300000008000003',upto:'',entries:[],seen:[],
+    logins:[]},
 ];
 
 let seq=40;
@@ -226,22 +269,19 @@ function mk(type,client,period,due,who,stage,o={}){
   return {id:'TASK-2026-000'+(++seq),type,client,period,subject:o.subject||'',due,who,rev:o.rev||(who==='huda'?'nadia':'huda'),stage,urgent:!!o.urgent,
     docs:f.docs.map((d,i)=>({...d,st:at>dc||i<(o.got||0)?'Received':'Pending'})),
     approved:!!o.approved,ref:o.ref||'',gov:o.gov||0,bill:o.bill||f.bill,fee:o.fee||0,inv:o.inv||'',
-    time:o.time||[],log:[{u:who,d:o.made||'2026-12-08',x:'Created this work'},...(o.log||[])]};
+    offer:o.offer||null,time:o.time||[],log:[{u:who,d:o.made||'2026-12-08',x:'Created this work'},...(o.log||[])]};
 }
 const SEED=()=>{seq=40;return {
   flows:JSON.parse(JSON.stringify(FLOWS)),clients:CLIENTS,
   work:[
     mk('vat','C1','Nov 2026','2026-12-31','bilal','review',{time:[{u:'bilal',h:3.5,d:'2026-12-22',n:'Return and working'}],log:[{u:'bilal',d:'2026-12-22',x:'Ready for review. Two import invoices were posted late, please check box 7.'}]}),
     mk('vat','C4','Nov 2026','2026-12-31','reem','approve',{log:[{u:'huda',d:'2026-12-23',x:'Approved the review'}]}),
-    mk('vat','C3','Q4 2026','2027-01-31','bilal','collect',{got:1}),
+    mk('vat','C3','Q4 2026','2027-01-31','bilal','collect',{offer:{to:'bilal',from:'nadia',note:'',d:'2026-12-23',fresh:true}}),
     mk('vat','C5','Q4 2026','2027-01-31','reem','collect',{got:0}),
     mk('books','C1','Nov 2026','2026-12-15','bilal','recon',{time:[{u:'bilal',h:6,d:'2026-12-20',n:'Purchase entries'}]}),
-    mk('books','C2','Nov 2026','2026-12-15','reem','collect',{got:3,log:[{u:'reem',d:'2026-12-17',x:'Asked again on WhatsApp for the bank statement'}]}),
+    mk('books','C2','Nov 2026','2026-12-15','reem','collect',{got:3,offer:{to:'bilal',from:'reem',note:'I am on leave next week. Bank statement is still missing.',d:'2026-12-23',fresh:false},log:[{u:'reem',d:'2026-12-17',x:'Asked again on WhatsApp for the bank statement'}]}),
     mk('books','C4','Nov 2026','2026-12-15','reem','done',{time:[{u:'reem',h:9,d:'2026-12-13',n:'Full month'}]}),
     mk('books','C3','Nov 2026','2026-12-28','bilal','entry'),
-    mk('payroll','C1','Dec 2026','2026-12-31','bilal','prepare'),
-    mk('payroll','C2','Dec 2026','2026-12-31','reem','collect',{got:1}),
-    mk('payroll','C4','Dec 2026','2026-12-31','reem','approve'),
     mk('audit','C6','FY 2025','2026-12-20','huda','queries',{fee:7000,urgent:true,rev:'nadia',time:[{u:'huda',h:14,d:'2026-12-18',n:'Schedules and sampling'}],log:[{u:'huda',d:'2026-12-21',x:'Auditor asked for payment proof on 6 purchase samples'}]}),
     mk('audit','C2','FY 2026','2027-03-31','huda','collect',{got:6,fee:9000,rev:'nadia'}),
     mk('zakat','C8','FY 2025','2026-12-27','reem','file',{fee:4000,approved:true}),
@@ -250,8 +290,9 @@ const SEED=()=>{seq=40;return {
     mk('gr','C2','','2026-12-23','joseph','fee',{subject:'Iqama renewal, Karim D.',fee:200}),
     mk('gr','C4','','2026-12-29','joseph','process',{subject:'Exit re-entry visa, Anil P.',fee:100,gov:200,ref:'MQ-55102'}),
     mk('gr','C7','','2026-12-18','joseph','done',{subject:'Sponsorship transfer, Rahim U.',fee:500,gov:2000,ref:'QW-20933'}),
-    mk('gr','C5','','2027-01-04','joseph','collect',{got:2,subject:'Work permit renewal, Sunil K.',fee:200}),
+    mk('gr','C5','','2027-01-04','joseph','collect',{offer:{to:'joseph',from:'nadia',note:'',d:'2026-12-24',fresh:true},subject:'Work permit renewal, Sunil K.',fee:200}),
     mk('general','C3','','2026-12-24','nadia','doing',{subject:'Renew service agreement for 2027',rev:'huda'}),
+    mk('general','C1','','2026-12-28','joseph','doing',{subject:'Collect new CR copy',rev:'huda',offer:{to:'nadia',from:'joseph',note:'The owner asked to speak to you.',d:'2026-12-24',fresh:false}}),
     mk('general','C8','','2026-12-30','bilal','todo',{subject:'Move opening balances from Tally',rev:'huda'}),
   ],
   invoices:[
@@ -280,25 +321,23 @@ const isDone=(w,flows)=>idx(w,flows[w.type])===flows[w.type].stages.length-1;
 const titleOf=(w,flows)=>w.subject||(flows[w.type].name+(w.period?', '+w.period:''));
 const missing=w=>w.docs.filter(d=>d.st==='Pending'||d.st==='Partial');
 const turn=(w,flows)=>stageOf(w,flows).rule==='review'?w.rev:w.who; // whose move it is
-function dueFor(type,period){
+function dueFor(f,period){
   let y,m; const a=period.split(' ');
   if(a[0]==='FY'){y=+a[1];m=12}else if(/^Q\d/.test(a[0])){y=+a[1];m=+a[0][1]*3}else if(a[1]){y=+a[1];m=MON.indexOf(a[0])+1}
-  if(!y) return add(TODAY,type==='notice'?30:14);
-  if(type==='vat') return iso(new Date(y,m+1,0));
-  if(type==='books') return iso(new Date(y,m,15));
-  if(type==='payroll') return iso(new Date(y,m,0));
-  if(type==='zakat') return iso(new Date(y+1,3,30));
-  if(type==='audit') return iso(new Date(y+1,2,31));
-  return add(TODAY,type==='notice'?30:14);
+  if(!y||f.due.m==='today') return add(TODAY,f.due.n);
+  return iso(f.due.m==='eom'?new Date(y,m+1,0):new Date(y,m,f.due.n)); // m is 1-based, so this is n days after the period ends
 }
-function periodsFor(type,client){
-  if(type==='vat'&&client&&client.vat==='quarterly') return ['Q4 2026','Q3 2026','Q1 2027'];
-  if(['vat','books','payroll'].includes(type)) return ['Dec 2026','Nov 2026','Jan 2027'];
-  if(['audit','zakat','notice'].includes(type)) return ['FY 2025','FY 2026','FY 2024'];
+function periodsFor(f,client){
+  if(f.repeat==='vat'&&client&&client.vat==='quarterly') return ['Q4 2026','Q3 2026','Q1 2027'];
+  if(f.repeat==='month'||f.repeat==='vat') return ['Dec 2026','Nov 2026','Jan 2027'];
+  if(f.repeat==='year') return ['FY 2025','FY 2026','FY 2024'];
   return [];
 }
+const mayEdit=(w,me)=>me.role==='manager'||(w.who===me.id&&!(w.offer&&w.offer.fresh));
 // Can this step be finished? Returns '' when yes, otherwise the reason.
 function blocked(w,st,me){
+  if(w.offer&&w.offer.fresh) return w.offer.to===me.id?'Accept this work first':userOf(w.offer.to).name+' has not accepted this yet';
+  if(st.rule!=='review'&&!mayEdit(w,me)) return userOf(w.who).name+' does this step';
   if(st.rule==='docs'&&missing(w).length) return missing(w).length+' documents are still missing';
   if(st.rule==='review'&&(me.id===w.who||(me.id!==w.rev&&me.role!=='manager'))) return userOf(w.rev).name+' has to approve this';
   if(st.rule==='approval'&&!w.approved) return 'Client approval is not recorded yet';
@@ -310,11 +349,10 @@ function blocked(w,st,me){
 /* =====================================================================
    C. UI COMPONENTS  (same names and props as @rtcamp/frappe-ui-react where one exists)
    ===================================================================== */
-const HUE={vat:'blue',books:'green',payroll:'violet',audit:'orange',zakat:'teal',notice:'pink',gr:'cyan',general:''}; // colour of each kind of work
 const FACE={nadia:'violet',huda:'pink',bilal:'blue',reem:'teal',joseph:'orange'};
 // Who has the next step. The same five colours are used in lists, the board, filters and the client grid.
-const WHERE={us:['Our team','blue','Team'],review:['In review','violet','Review'],client:['Waiting on client','amber','Client'],out:['Auditor or authority','orange','Outside'],done:['Finished','green','Done']};
-const whereOf=(w,flows)=>{if(isDone(w,flows))return 'done';const x=stageOf(w,flows);return x.rule==='review'?'review':x.on==='us'?'us':x.on==='client'?'client':'out'};
+const WHERE={offer:['Not accepted yet','gray','New'],us:['Our team','blue','Team'],review:['In review','violet','Review'],client:['Waiting on client','amber','Client'],out:['Auditor or authority','orange','Outside'],done:['Finished','green','Done']};
+const whereOf=(w,flows)=>{if(isDone(w,flows))return 'done';if(w.offer&&w.offer.fresh)return 'offer';const x=stageOf(w,flows);return x.rule==='review'?'review':x.on==='us'?'us':x.on==='client'?'client':'out'};
 const DUE={late:['Late','red'],soon:['Next 7 days','amber'],later:['Later','']};
 const dueOf=w=>{const n=days(w.due);return n<0?'late':n<=7?'soon':'later'};
 const NOFILTER={kind:[],where:[],due:[],who:[]};
@@ -333,10 +371,10 @@ const PATHS={
   check:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM8.500 12l2.500 2.500 4.500-5',
   plus:'M12 5v14M5 12h14',x:'M18 6 6 18M6 6l12 12',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.300-4.300',
   up:'M12 19V5M5 12l7-7 7 7',down:'M12 5v14M19 12l-7 7-7-7',back:'M19 12H5M12 19l-7-7 7-7',
-  sliders:'M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4',moon:'M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z',sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4l1.4-1.4M17 7l1.4-1.4',copy:'M9 9h11v11H9zM5 15H4V4h11v1',chev:'M6 9l6 6 6-6',panel:'M4 5h16v14H4zM9 5v14',
+  sliders:'M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4',moon:'M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z',sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4l1.4-1.4M17 7l1.4-1.4',copy:'M9 9h11v11H9zM5 15H4V4h11v1',chev:'M6 9l6 6 6-6',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',home:'M3 11l9-8 9 8v10h-6v-7H9v7H3z',calendar:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 7v5l3 2',chat:'M4 4h16v12H9l-5 4z',key:'M12 15.500a4.500 4.500 0 1 1-9 0 4.500 4.500 0 0 1 9 0zM10.700 12.300 20 3M16 7l3 3',eye:'M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',link:'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1-1',swap:'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',folder:'M3 6a1 1 0 0 1 1-1h5l2 2.500h9a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z',panel:'M4 5h16v14H4zM9 5v14',
 };
 const Icon=({name})=><svg className="i" viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]}/></svg>;
-const Tile=({type,name,small})=><span className={`tile ${HUE[type]||''} ${small?'s':''}`}><Icon name={name}/></span>;
+const Tile=({f,small})=><span className={`tile ${f.hue||''} ${small?'s':''}`}><Icon name={f.icon}/></span>;
 const Button=({label,variant='subtle',size='sm',icon,iconLeft,...r})=><button type="button" className={`btn ${variant} ${size} ${icon?'icon':''}`} aria-label={icon?label:undefined} title={icon?label:undefined} {...r}>{(icon||iconLeft)&&<Icon name={icon||iconLeft}/>}{!icon&&label}</button>;
 const Badge=({label,theme='gray'})=><span className={'badge '+theme}>{label}</span>;
 const Avatar=({user})=>{const u=userOf(user);return <span className={"ava "+(FACE[user]||"")} title={u.name} role="img" aria-label={u.name}>{u.name.split(' ').map(x=>x[0]).join('')}</span>};
@@ -347,73 +385,97 @@ function Dialog({title,onClose,children,footer,className='modal'}){
   const ref=useRef();
   useEffect(()=>{const d=ref.current;d.showModal();return()=>d.close()},[]);
   return <dialog ref={ref} className={className} aria-label={title} onCancel={e=>{if(e.target===ref.current){e.preventDefault();onClose()}}} onMouseDown={e=>{if(e.target===ref.current)onClose()}}>
-    {className==='modal'?<><div className="dhead"><h1>{title}</h1><Button variant="ghost" icon="x" label="Close" onClick={onClose}/></div><div className="dbody">{children}</div>{footer&&<div className="dfoot">{footer}</div>}</>:children}
+    {className!=='task'?<><div className="dhead"><h1>{title}</h1><Button variant="ghost" icon="x" label="Close" onClick={onClose}/></div><div className="dbody">{children}</div>{footer&&<div className="dfoot">{footer}</div>}</>:children}
   </dialog>;
 }
 const Empty=({title,text,children})=><div className="empty"><h2>{title}</h2><p>{text}</p>{children}</div>;
 const Due=({w,flows})=>{const n=days(w.due);if(isDone(w,flows))return <span className="mut sm">{fmt(w.due)}</span>;
   return <span style={{whiteSpace:'nowrap'}} className={'sm '+(n<0?'late':n<=2?'med':'mut')}>{n<0?lateBy(n):n===0?'Today':n===1?'Tomorrow':fmt(w.due)}</span>};
-const Stage=({w,flows})=>{const st=stageOf(w,flows);return <Badge label={st.name} theme={WHERE[whereOf(w,flows)][1]}/>};
+const stageName=(w,flows)=>w.offer&&w.offer.fresh?'Not accepted yet':stageOf(w,flows).name;
+const Stage=({w,flows})=><Badge label={stageName(w,flows)} theme={WHERE[whereOf(w,flows)][1]}/>;
 
 /* =====================================================================
    D. STORE  (swap these functions for ERPNext calls; keep the names)
    ===================================================================== */
 const Ctx=createContext();const useApp=()=>useContext(Ctx);
-const KEY='sw-staging-v1';
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||SEED()}catch(e){return SEED()}};
+const KEY='sw-staging-v2';
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},kept=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const load=()=>{try{return JSON.parse(kept(KEY))||SEED()}catch(e){return SEED()}};
 const readHash=()=>{const[a,t]=location.hash.replace(/^#\/?/,'').split('?t=');const[page,id]=a.split('/');return{page:page||'my',id:id||'',task:t||''}};
 const go=(page,id='',task='')=>{location.hash='/'+page+(id?'/'+id:'')+(task?'?t='+task:'')};
 
 function App(){
-  const[db,setDb]=useState(load);const[meId,setMe]=useState('nadia');const[data,setData]=useState('sample');
-  // Menu size is a personal setting for this browser, so it is kept apart from the sample data and survives a reset.
-  const[slim,setSlim]=useState(()=>{try{return localStorage.getItem('sw-menu')==='slim'}catch(e){return false}});
-  const shrink=()=>{setSlim(!slim);try{localStorage.setItem('sw-menu',slim?'full':'slim')}catch(e){}};
-  const[theme,pickTheme]=useState(()=>{try{const s=localStorage.getItem('sw-theme');if(s)return s}catch(e){}return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'});
-  const setTheme=v=>{pickTheme(v);try{localStorage.setItem('sw-theme',v)}catch(e){}};
+  const[db,setDb]=useState(load);const[meId,pickMe]=useState(()=>USERS.some(u=>u.id===kept('sw-me'))?kept('sw-me'):'nadia');const[data,setData]=useState('sample');
+  // Personal settings for this browser. They are kept apart from the sample data and survive a reset.
+  const[slim,setSlim]=useState(()=>kept('sw-menu')==='slim');const shrink=()=>{setSlim(!slim);keep('sw-menu',slim?'full':'slim')};
+  const[theme,pickTheme]=useState(()=>kept('sw-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));const setTheme=v=>{pickTheme(v);keep('sw-theme',v)};
   const[route,setRoute]=useState(readHash);const[toast,setToast]=useState(null);const[creating,setCreating]=useState(null);const[flt,setFlt]=useState(NOFILTER);
+  const listRef=useRef([]); // ids in the order the open page shows them, for Previous and Next in the task window
   useEffect(()=>{const f=()=>setRoute(readHash());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
   useEffect(()=>{document.documentElement.dataset.theme=theme},[theme]);
-  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}},[db]);
-  const me=userOf(meId),manager=me.role==='manager';
+  useEffect(()=>keep(KEY,JSON.stringify(db)),[db]);
+  const setMe=id=>{pickMe(id);keep('sw-me',id);setFlt(NOFILTER);go('my')};
+  const me=userOf(meId),manager=me.role==='manager',flows=db.flows;
   const say=(text,undo)=>setToast({text,undo,n:Date.now()});
   const commit=(next,text)=>{const prev=db;setDb(next);if(text)say(text,()=>{setDb(prev);setToast(null)})};
-  const patch=(id,ch,note,text)=>commit({...db,work:db.work.map(w=>w.id===id?{...w,...ch,log:note?[...w.log,{u:me.id,d:TODAY,x:note}]:w.log}:w)},text);
+  const save=(part,text)=>commit({...db,...part},text); // always saves on top of the full data, never the filtered view
+  const patch=(id,ch,note,text)=>save({work:db.work.map(w=>w.id===id?{...w,...ch,log:note?[...w.log,{u:me.id,d:TODAY,x:note}]:w.log}:w)},text);
+  const setClient=(id,ch,text)=>save({clients:db.clients.map(x=>x.id===id?{...x,...(typeof ch==='function'?ch(x):ch)}:x)},text);
+  const addClient=o=>{const id='C'+(Math.max(0,...db.clients.map(x=>+x.id.slice(1)))+1);save({clients:[...db.clients,{pkg:0,logins:[],seen:[],entries:[],upto:'',...o,id}]},'Client added');return id};
+  const setEntry=(id,upto)=>setClient(id,x=>({upto,entries:[{u:me.id,d:TODAY,upto},...(x.entries||[])]}),'Entry done up to '+fmt(upto));
   // Move to another step. Going forward checks every rule on the way.
   const move=(w,k,note)=>{
-    const f=db.flows[w.type],a=idx(w,f),b=f.stages.findIndex(x=>x.k===k);if(a===b)return;
+    const f=flows[w.type],a=idx(w,f),b=f.stages.findIndex(x=>x.k===k);if(a===b)return;
     if(b>a)for(let i=a;i<b;i++){const why=blocked(w,f.stages[i],me);if(why)return say(why)}
-    const ap=f.stages.findIndex(x=>x.rule==='approval');
-    patch(w.id,{stage:k,approved:b<=ap?false:w.approved},note||(b>a?'Moved to ':'Sent back to ')+f.stages[b].name,(b>a?'Moved to ':'Sent back to ')+f.stages[b].name);
+    else if(!mayEdit(w,me)&&w.rev!==me.id)return say('Only '+userOf(w.who).name+' can move this back');
+    const ap=f.stages.findIndex(x=>x.rule==='approval'),t=(b>a?'Moved to ':'Sent back to ')+f.stages[b].name;
+    patch(w.id,{stage:k,approved:b<=ap?false:w.approved},note||t,t);
   };
+  // Handing work over. offer = {to, from, note, d, fresh}. fresh: newly given work nobody has accepted yet.
+  // In a transfer the current person keeps the work until the other one accepts.
+  const revFor=(who,rev)=>rev&&rev!==who?rev:who==='huda'?'nadia':'huda';
+  const accept=ids=>save({work:db.work.map(w=>ids.includes(w.id)&&w.offer?{...w,who:w.offer.to,rev:revFor(w.offer.to,w.rev),offer:null,log:[...w.log,{u:me.id,d:TODAY,x:'Accepted the work'}]}:w)},ids.length>1?ids.length+' pieces of work accepted':'Work accepted');
+  const release=(w,note,text)=>{const who=w.offer.fresh?w.offer.from:w.who;patch(w.id,{who,rev:revFor(who,w.rev),offer:null},note,text)};
+  const decline=(w,why)=>release(w,'Declined the work'+(why?': '+why:''),'Declined. It is back with '+userOf(w.offer.fresh?w.offer.from:w.who).name);
+  const transfer=(w,to,note)=>{const fresh=!!(w.offer&&w.offer.fresh),x='Asked '+userOf(to).name+' to take this'+(note?': '+note:'');
+    if(to===me.id)return patch(w.id,{who:to,rev:revFor(to,w.rev),offer:null},'Took over the work','You have this work now');
+    patch(w.id,{...(fresh?{who:to}:{}),rev:revFor(to,w.rev),offer:{to,from:fresh?w.offer.from:me.id,note,d:TODAY,fresh}},x,'Waiting for '+userOf(to).name+' to accept')};
   const createWork=list=>{let n=Math.max(40,...db.work.map(w=>+w.id.split('-')[2]));
-    const made=list.map(o=>({id:'TASK-2026-'+String(++n).padStart(5,'0'),subject:'',period:'',urgent:false,approved:false,ref:'',gov:0,fee:0,inv:'',time:[],bill:db.flows[o.type].bill,
-      stage:db.flows[o.type].stages[0].k,docs:db.flows[o.type].docs.map(d=>({...d,st:'Pending'})),log:[{u:me.id,d:TODAY,x:'Created this work'}],...o}));
-    commit({...db,work:[...db.work,...made]},made.length===1?'Work created':made.length+' pieces of work created');return made};
+    const made=list.map(o=>({id:'TASK-2026-'+String(++n).padStart(5,'0'),subject:'',period:'',urgent:false,approved:false,ref:'',gov:0,fee:0,inv:'',time:[],bill:flows[o.type].bill,
+      stage:flows[o.type].stages[0].k,docs:flows[o.type].docs.map(d=>({...d,st:'Pending'})),log:[{u:me.id,d:TODAY,x:'Created this work'}],offer:o.who===me.id?null:{to:o.who,from:me.id,note:'',d:TODAY,fresh:true},...o}));
+    save({work:[...db.work,...made]},made.length===1?(made[0].offer?'Work created. '+userOf(made[0].who).name+' has to accept it':'Work created'):made.length+' pieces of work created');return made};
   const invoice=(client,lines,month)=>{const n=Math.max(0,...db.invoices.map(i=>+i.id.split('-')[3]))+1,id='ACC-SINV-2026-'+String(n).padStart(5,'0');
     const inv={id,client,date:TODAY,due:add(TODAY,15),paid:false,draft:true,month:month||'',what:lines.map(l=>l.t).join('; '),net:lines.reduce((a,l)=>a+l.fee,0),gov:lines.reduce((a,l)=>a+l.gov,0)};
-    const ids=lines.map(l=>l.id);commit({...db,invoices:[inv,...db.invoices],work:db.work.map(w=>ids.includes(w.id)?{...w,inv:id}:w)},'Draft invoice created')};
-  const shown=data==='empty'?{...db,work:[],clients:[],invoices:[]}:db;
-  const ctx={db:shown,flows:db.flows,me,manager,patch,move,commit,createWork,invoice,say,route,setCreating,flt,setFlt,open:id=>go(route.page,route.id,id),client:id=>db.clients.find(x=>x.id===id)||{name:'Unknown client'}};
-  const mine=shown.work.filter(w=>!isDone(w,db.flows)&&turn(w,db.flows)===me.id).length;
-  const nav=[['my','My work','inbox',mine],['work','All work','list'],['clients','Clients','building'],...(manager&&BILLING?[['billing','Billing','receipt']]:[]),...(manager?[['flows','Flows','flow']]:[])];
-  const page=nav.some(n=>n[0]===route.page)?route.page:'my';
-  const View={my:MyWork,work:AllWork,clients:route.id?ClientPage:Clients,billing:Billing,flows:Flows}[page];
+    const ids=lines.map(l=>l.id);save({invoices:[inv,...db.invoices],work:db.work.map(w=>ids.includes(w.id)?{...w,inv:id}:w)},'Draft invoice created')};
+  // Staff see only their own work: what they hold, what waits for their review, and what they were offered or gave away.
+  // In the real app ERPNext must enforce this too; hiding it in the browser is not enough.
+  const sees=w=>manager||w.who===me.id||(w.rev===me.id&&whereOf(w,flows)==='review')||(w.offer&&(w.offer.to===me.id||w.offer.from===me.id));
+  const work=db.work.filter(sees),clients=manager?db.clients:db.clients.filter(x=>x.owner===me.id||work.some(w=>w.client===x.id));
+  const shown=data==='empty'?{...db,work:[],clients:[],invoices:[]}:{...db,work,clients};
+  const daily=shown.clients.filter(x=>x.services.some(t=>flows[t]&&flows[t].daily&&!flows[t].off)&&(manager||x.owner===me.id||work.some(w=>w.client===x.id&&flows[w.type].daily&&w.who===me.id)));
+  const kinds=Object.entries(flows).filter(([,f])=>!f.off);
+  const ctx={db:shown,all:db,flows,kinds,daily,me,manager,patch,move,save,setClient,addClient,setEntry,accept,decline,release,transfer,createWork,invoice,say,route,setCreating,flt,setFlt,setMe,listRef,open:id=>go(route.page,route.id,id),client:id=>db.clients.find(x=>x.id===id)||{name:'Unknown client',contact:''}};
+  const offers=shown.work.filter(w=>w.offer&&w.offer.to===me.id).length;
+  const nav=[['my','Dashboard','home',offers,'Home'],['work',manager?'All work':'My work','list'],...(manager||daily.length?[['entry','Daily entry','calendar',0,'Entry']]:[]),['clients','Clients','building'],
+    ...(manager?[['team','Team','users']]:[]),...(manager&&BILLING?[['billing','Billing','receipt']]:[]),...(manager?[['flows','Kinds of work','flow',0,'Kinds']]:[])];
+  const own=route.page==='team'&&!manager&&route.id===me.id; // staff can open their own page only
+  const page=own||nav.some(n=>n[0]===route.page)?route.page:'my';
+  const View={my:Dashboard,work:AllWork,entry:DailyEntry,clients:route.id?ClientPage:Clients,team:route.id?PersonPage:Team,billing:Billing,flows:Flows}[page];
   const task=route.task&&shown.work.find(w=>w.id===route.task);
   return <Ctx.Provider value={ctx}>
     <div className={'app'+(slim?' slim':'')}>
       <nav className="side" aria-label="Main">
         <div className="brand"><b>60</b><span>Sixty World</span></div>
-        {nav.map(([k,t,ic,n])=><button key={k} className="nav" title={slim?t:undefined} aria-label={n>0?`${t}, ${n}`:t} aria-current={page===k?'page':undefined} onClick={()=>go(k)}><Icon name={ic}/><span>{t}</span>{n>0&&<span className="n num">{n}</span>}</button>)}
+        {nav.map(([k,t,ic,n,short])=><button key={k} className="nav" title={slim?t:undefined} aria-label={n>0?`${t}, ${n} to accept`:t} aria-current={page===k&&!own?'page':undefined} onClick={()=>go(k)}><Icon name={ic}/><span className="wide">{t}</span><span className="phone">{short||t}</span>{n>0&&<span className="n num">{n}</span>}</button>)}
         <div className="foot">
-          <Staging {...{meId,setMe,data,setData,theme,setTheme,reset:()=>{commit(SEED(),'Sample data reset')}}}/>
+          <Staging {...{meId,setMe,data,setData,theme,setTheme,reset:()=>commit(SEED(),'Sample data reset')}}/>
           {[[slim?'Expand menu':'Shrink menu','panel',shrink],theme==='dark'?['Light mode','sun',()=>setTheme('light')]:['Dark mode','moon',()=>setTheme('dark')]].map(([label,icon,act])=><button type="button" key={icon==='panel'?'menu':'theme'} className="nav tool" title={slim?label:undefined} aria-label={label} onClick={act}><Icon name={icon}/><span>{label}</span></button>)}
-          <div className="row who" title={me.name} style={{padding:'6px'}}><Avatar user={meId}/><span className="trunc">{me.name}</span></div>
+          <button type="button" className="row who" title={me.name+', open my page'} onClick={()=>go('team',me.id)}><Avatar user={meId}/><span className="trunc">{me.name}</span></button>
         </div>
       </nav>
       <main className="main">{data==='loading'?<Loading/>:data==='error'?<Failed retry={()=>setData('sample')}/>:<View key={page+route.id+meId}/>}</main>
     </div>
-    {task&&<Task key={task.id} w={task}/>}
+    {task&&<Task w={task}/>}
     {creating&&<NewWork preset={creating} onClose={()=>setCreating(null)}/>}
     <Toast toast={toast} clear={()=>setToast(null)}/>
   </Ctx.Provider>;
@@ -448,35 +510,124 @@ const Failed=({retry})=><Empty title="Could not reach ERPNext" text="Nothing was
    ===================================================================== */
 function Item({w,own}){ // own: on a client's page the client name is already in the title
   const{flows,open,client}=useApp();const cl=client(w.client).name,ti=titleOf(w,flows);
-  return <button className="item" onClick={()=>open(w.id)}><Tile type={w.type} name={flows[w.type].icon}/>
-    <span><span className="row"><span className="med trunc">{own?ti:cl}</span>{w.urgent&&<Badge label="Urgent" theme="red"/>}</span><span className="sub mut sm trunc" style={{display:'none'}}>{own?'':ti+' · '}{stageOf(w,flows).name}</span></span>
+  return <button className="item" onClick={()=>open(w.id)}><Tile f={flows[w.type]}/>
+    <span><span className="row"><span className="med trunc">{own?ti:cl}</span>{w.urgent&&<Badge label="Urgent" theme="red"/>}{w.offer&&!w.offer.fresh&&<Badge label={'Offered to '+userOf(w.offer.to).name.split(' ')[0]}/>}</span><span className="sub mut sm trunc" style={{display:'none'}}>{own?'':ti+' · '}{stageName(w,flows)}</span></span>
     <span className="c-client mut trunc">{own?'':ti}</span><span className="c-stage"><Stage w={w} flows={flows}/></span><Due w={w} flows={flows}/><Avatar user={turn(w,flows)}/></button>;
 }
 const byDue=(a,b)=>a.due<b.due?-1:a.due>b.due?1:0;
-function MyWork(){
-  const{db,flows,me,manager}=useApp();
-  const live=db.work.filter(w=>!isDone(w,flows)).sort(byDue);
-  const mine=live.filter(w=>turn(w,flows)===me.id);
-  const wait=w=>stageOf(w,flows).on!=='us'&&days(w.due)>=0;
-  const act=mine.filter(w=>!wait(w));
-  const team=live.filter(w=>turn(w,flows)!==me.id);
-  const groups=[['Late','red',act.filter(w=>dueOf(w)==='late')],...(manager?[['Late in the team','red',team.filter(w=>dueOf(w)==='late')],['Waiting for review','violet',team.filter(w=>dueOf(w)!=='late'&&whereOf(w,flows)==='review')]]:[]),
-    ['Next 7 days','amber',act.filter(w=>dueOf(w)==='soon')],['Later','gray',act.filter(w=>dueOf(w)==='later')],['Waiting on a client or authority','amber',mine.filter(wait)],
-    ...(manager?[]:[['With the reviewer','violet',live.filter(w=>w.who===me.id&&turn(w,flows)!==me.id)]])].filter(g=>g[2].length);
-  return <><Top title="My work"><NewButton/></Top><div className="scrollarea">
-    {manager&&live.length>0&&<Workload live={live}/>}
-    {groups.map(([t,c,l])=><section className="group" key={t}><header><h2>{t}</h2><Badge label={l.length} theme={c}/></header>{l.map(w=><Item key={w.id} w={w}/>)}</section>)}
-    {!groups.length&&<Empty title="Nothing is waiting for you" text="New work assigned to you will show up here."/>}
-  </div></>;
+// Work someone was asked to take. It starts only after Accept.
+function Offer({w}){
+  const{flows,client,open,accept}=useApp();const[no,setNo]=useState(false);
+  return <div className="offer"><Tile f={flows[w.type]}/><button className="grow" onClick={()=>open(w.id)}><span className="med">{client(w.client).name}</span><br/><span className="mut sm">{titleOf(w,flows)}, due {fmt(w.due)}. From {userOf(w.offer.from).name}{w.offer.note&&': '+w.offer.note}</span></button>
+    <Button variant="solid" label="Accept" onClick={()=>accept([w.id])}/><Button label="Decline" onClick={()=>setNo(true)}/>{no&&<Decline w={w} onClose={()=>setNo(false)}/>}</div>;
 }
-// Open work per person, counted by whose move it is. Click a person to see their list.
+function Decline({w,onClose}){
+  const{decline}=useApp();const[t,setT]=useState('');
+  return <Dialog title="Decline this work" onClose={onClose} footer={<><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" label="Decline" onClick={()=>{onClose();decline(w,t.trim())}}/></>}><Field label={`Reason, so ${userOf(w.offer.from).name} knows why`}><textarea className="in" rows="3" autoFocus value={t} onChange={e=>setT(e.target.value)}/></Field></Dialog>;
+}
+function Transfer({w,onClose}){
+  const{all,flows,manager,me,transfer}=useApp();const who=USERS.filter(u=>u.id!==w.who);const[to,setTo]=useState('');const[t,setT]=useState('');
+  const n=id=>all.work.filter(x=>!isDone(x,flows)&&turn(x,flows)===id).length;
+  return <Dialog title="Transfer work" onClose={onClose} footer={<><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" disabled={!to} label={to===me.id?'Take over':'Ask to accept'} onClick={()=>{onClose();transfer(w,to,t.trim())}}/></>}>
+    <div className="people" role="group" aria-label="Give it to">{who.map(u=><button type="button" key={u.id} aria-pressed={to===u.id} onClick={()=>setTo(u.id)}><Avatar user={u.id}/><span className="grow"><span className="med">{u.id===me.id?'Me':u.name}</span><br/><span className="mut sm">{u.job}</span></span>{manager&&<span className="mut sm num">{n(u.id)} open</span>}</button>)}</div>
+    <Field label="Note (optional)"><textarea className="in" rows="2" placeholder="What is done, and what is left" value={t} onChange={e=>setT(e.target.value)}/></Field>
+    <p className="mut sm">{w.offer&&w.offer.fresh?'The new person has to accept before work starts.':`${userOf(w.who).name} keeps this work until the other person accepts.`}</p></Dialog>;
+}
+
+/* ---------- Charts. One measure each, values written next to the marks, hover or focus for detail. ---------- */
+const Card=({title,right,children})=><section className="card"><header className="row"><h2 className="grow">{title}</h2>{right}</header>{children}</section>;
+function DueChart({live}){
+  const{flows,client}=useApp();
+  const cols=[{k:'late',l:live.filter(w=>days(w.due)<0)},...Array.from({length:14},(_,i)=>{const d=add(TODAY,i);return{k:d,d,l:live.filter(w=>w.due===d)}})];
+  const max=Math.max(1,...cols.map(c=>c.l.length)),more=live.filter(w=>days(w.due)>13).length;
+  return <Card title="Due in the next two weeks" right={more>0&&<span className="mut sm">{more} more later</span>}><div className="cols">{cols.map((c,i)=>{const n=c.l.length,label=c.d?(i===1?'Today':fmt(c.d)):'Late';
+    return <div key={c.k} className={'colx '+(i>9?'r':'')} tabIndex={n?0:undefined} role="img" aria-label={`${label}: ${n}`} data-tip={n?`${label}: ${n}\n`+c.l.slice(0,5).map(w=>client(w.client).name+', '+titleOf(w,flows)).join('\n')+(n>5?`\nand ${n-5} more`:''):undefined}>
+      <span className="sm num">{n||''}</span><i className={c.d?'blue':'red'} style={{height:n/max*84}}/><span className={'lab num '+(i===1?'med':'mut')}>{c.d?D(c.d).getDate():'Late'}</span></div>})}</div></Card>;
+}
+// rows: [key, label, count, onClick]
+const Bars=({title,rows})=>{const max=Math.max(1,...rows.map(r=>r[2]));return <Card title={title}>{rows.map(([k,l,n,f])=><button key={k} className="hbar" onClick={f}><span className="trunc">{l}</span><span className="track"><i className="blue" style={{width:n/max*100+'%'}}/></span><span className="num end">{n}</span></button>)}</Card>};
+// Open work per person, counted by whose move it is.
 function Workload({live}){
-  const{flows,setFlt}=useApp();
+  const{flows}=useApp();
   const rows=USERS.map(u=>{const l=live.filter(w=>turn(w,flows)===u.id);return{u,n:l.length,p:['late','soon','later'].map(k=>[k,l.filter(w=>dueOf(w)===k).length])}});
   const max=Math.max(1,...rows.map(r=>r.n));
-  return <section className="group"><header style={{border:0,paddingBottom:4}}><h2 className="grow">Team workload</h2>{Object.entries(DUE).map(([k,d])=><span key={k} className="row sm mut" style={{gap:5}}><span className={'dot '+(d[1]||'blue')}/>{d[0]}</span>)}</header>
-    {rows.map(({u,n,p})=><button key={u.id} className="load" onClick={()=>{setFlt({...NOFILTER,who:[u.id]});go('work')}}><Avatar user={u.id}/><span className="trunc">{u.name}</span>
-      <span className="seg2">{p.filter(x=>x[1]).map(([k,c])=><i key={k} className={DUE[k][1]||'blue'} style={{width:c/max*100+'%'}}/>)}</span><span className="sm mut num end">{n} open{p[0][1]>0&&<>, <span className="late">{p[0][1]} late</span></>}</span></button>)}</section>;
+  return <Card title="Team workload" right={Object.entries(DUE).map(([k,d])=><span key={k} className="row sm mut" style={{gap:5}}><span className={'dot '+(d[1]||'blue')}/>{d[0]}</span>)}>
+    {rows.map(({u,n,p})=><button key={u.id} className="load" onClick={()=>go('team',u.id)}><Avatar user={u.id}/><span className="trunc">{u.name}</span>
+      <span className="seg2">{p.filter(x=>x[1]).map(([k,c])=><i key={k} data-tip={`${DUE[k][0]}: ${c}`} className={DUE[k][1]||'blue'} style={{width:c/max*100+'%'}}/>)}</span><span className="sm mut num end">{n} open{p[0][1]>0&&<>, <span className="late">{p[0][1]} late</span></>}</span></button>)}</Card>;
+}
+function EntryCard(){
+  const{daily}=useApp();const l=[...daily].sort((a,b)=>behind(b)-behind(a));if(!l.length)return null;
+  return <Card title="Daily entry" right={<Button variant="ghost" label="Open calendar" onClick={()=>go('entry')}/>}>{l.slice(0,6).map(x=><button key={x.id} className="entryrow" onClick={()=>go('entry',x.id)}><span className="trunc">{x.name}</span><Strip x={x}/><Behind x={x}/></button>)}</Card>;
+}
+function Dashboard(){
+  const{db,flows,me,manager,setFlt,accept,listRef}=useApp();
+  const live=db.work.filter(w=>!isDone(w,flows)).sort(byDue),forMe=w=>w.offer&&w.offer.to===me.id;
+  const offers=live.filter(forMe),rest=live.filter(w=>!forMe(w)),mine=rest.filter(w=>turn(w,flows)===me.id),team=rest.filter(w=>turn(w,flows)!==me.id);
+  const wait=w=>['client','out'].includes(whereOf(w,flows))&&days(w.due)>=0,act=mine.filter(w=>!wait(w)),at=(l,k)=>l.filter(w=>dueOf(w)===k);
+  const see=f=>()=>{setFlt({...NOFILTER,...f});go('work')};
+  const groups=(manager?[['Late in the team','red',at(team,'late'),{due:['late']}],['Waiting for review','violet',team.filter(w=>dueOf(w)!=='late'&&whereOf(w,flows)==='review'),{where:['review']}],['Not accepted yet','gray',team.filter(w=>whereOf(w,flows)==='offer'),{where:['offer']}],['Yours','blue',mine,{who:[me.id]}]]
+    :[['Late','red',at(act,'late'),{due:['late']}],['Next 7 days','amber',at(act,'soon'),{due:['soon']}],['Later','gray',at(act,'later'),{due:['later']}],['Waiting on a client or authority','amber',mine.filter(wait),{where:['client','out']}],['With someone else','violet',team,{}]]).filter(g=>g[2].length);
+  listRef.current=[...new Set([...offers,...groups.flatMap(g=>g[2])].map(w=>w.id))];
+  const n=(k,f)=>live.filter(w=>f(w)).length,where=k=>live.filter(w=>whereOf(w,flows)===k).length;
+  const tiles=[['Open work',live.length,{}],['Late',at(live,'late').length,{due:['late']},'late'],['Next 7 days',at(live,'soon').length,{due:['soon']}],['Waiting on clients',where('client'),{where:['client']}],manager?['Not accepted yet',where('offer'),{where:['offer']}]:['To review',live.filter(w=>whereOf(w,flows)==='review'&&w.rev===me.id).length,{where:['review']}]];
+  const used=Object.entries(flows).map(([k,f])=>[k,f.name,live.filter(w=>w.type===k).length,see({kind:[k]})]).filter(r=>r[2]).sort((a,b)=>b[2]-a[2]);
+  return <><Top title="Dashboard"><NewButton/></Top><div className="scrollarea">
+    {!live.length?<Empty title={manager?'No open work':'Nothing is waiting for you'} text={manager?'Create the first piece of work to get going.':'New work given to you will show up here.'}/>:<>
+    <div className="tiles">{tiles.map(([t,v,f,c])=><button key={t} className="stat" onClick={see(f)}><span className="mut sm">{t}</span><b className={v&&c?c:''}>{v}</b></button>)}</div>
+    <div className="dash"><div className="tight">
+      {offers.length>0&&<section className="group"><header><h2>New for you</h2><Badge label={offers.length} theme="blue"/><span className="grow"/>{offers.length>1&&<Button variant="ghost" label="Accept all" onClick={()=>accept(offers.map(w=>w.id))}/>}</header>{offers.map(w=><Offer key={w.id} w={w}/>)}</section>}
+      {groups.map(([t,c,l,f])=><section className="group" key={t}><header><h2>{t}</h2><Badge label={l.length} theme={c}/></header>{l.slice(0,5).map(w=><Item key={w.id} w={w}/>)}{l.length>5&&<div style={{paddingTop:6}}><Button variant="ghost" label={`Show all ${l.length}`} onClick={see(f)}/></div>}</section>)}
+      {!offers.length&&!groups.length&&<Empty title="All caught up" text="Nothing needs you right now."/>}
+    </div><div className="cards">
+      <DueChart live={live}/>{manager&&<Workload live={live}/>}<EntryCard/>
+      <Bars title="Who has the next step" rows={Object.entries(WHERE).filter(([k])=>k!=='done').map(([k,x])=>[k,x[0],where(k),see({where:[k]})])}/>
+      <Bars title="Open work by kind" rows={used}/>
+    </div></div></>}
+  </div></>;
+}
+
+/* ---------- Daily entry: the date up to which each client's bookkeeping entries are posted ---------- */
+const workday=d=>![5,6].includes(D(d).getDay()); // Friday and Saturday are the weekend
+const missed=x=>{const l=[];if(!x.upto)return l;for(let d=add(x.upto,1);d<TODAY;d=add(d,1))if(workday(d))l.push(d);return l};
+const behind=x=>x.upto?missed(x).length:999;
+const Behind=({x})=>{const n=behind(x);return <Badge label={n===999?'Not started':n?n+(n===1?' day behind':' days behind'):'Up to date'} theme={n===999?'gray':n>2?'red':n?'amber':'green'}/>};
+const Strip=({x})=><span className="strip" aria-hidden="true">{Array.from({length:14},(_,i)=>add(TODAY,i-13)).map(d=><i key={d} data-tip={fmt(d)} className={x.upto&&d<=x.upto?'ok':!workday(d)?'off':d===TODAY?'now':'no'}/>)}</span>;
+function DailyEntry(){
+  const{daily,route,setEntry}=useApp();const[q,setQ]=useState('');const[ym,setYm]=useState(()=>TODAY.slice(0,7));
+  const list=daily.filter(x=>x.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>behind(b)-behind(a));
+  const x=daily.find(z=>z.id===route.id)||[...daily].sort((a,b)=>behind(b)-behind(a))[0];
+  if(!x)return <><Top title="Daily entry"/><Empty title="No clients with daily entry" text="Clients with bookkeeping in their regular work show up here."/></>;
+  const[y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1),len=new Date(y,m,0).getDate(),turnM=n=>setYm(iso(new Date(y,m-1+n,1)).slice(0,7));
+  const cells=[...Array(first.getDay()).fill(null),...Array.from({length:len},(_,i)=>ym+'-'+String(i+1).padStart(2,'0'))];
+  const yday=add(TODAY,-1);
+  return <><Top title="Daily entry"/><div className="scrollarea"><div className="entry">
+    <section><div className="search" style={{width:'100%',marginBottom:8}}><Icon name="search"/><input className="in" aria-label="Search clients" placeholder="Search clients" value={q} onChange={e=>setQ(e.target.value)}/></div>
+      {list.map(z=><button key={z.id} className="entrycl" aria-current={z.id===x.id} onClick={()=>{go('entry',z.id);if(innerWidth<=1000)setTimeout(()=>document.getElementById('cal').scrollIntoView(),80)}}><span className="row"><span className="med trunc grow">{z.name}</span><Behind x={z}/></span><span className="row"><span className="mut sm grow">{z.upto?'Done up to '+fmt(z.upto):'No date yet'}</span><Strip x={z}/><Avatar user={z.owner}/></span></button>)}{!list.length&&<p className="mut">No client with that name.</p>}</section>
+    <section><div className="row wrap" id="cal" style={{marginBottom:12}}><div style={{flex:'1 1 240px'}}><h2>{x.name}</h2><p className="mut sm">{x.upto?<>Entries are done up to <span className="med" style={{color:'var(--ink)'}}>{fmt(x.upto)}</span>. {behind(x)?missed(x).length+(behind(x)===1?' working day':' working days')+' to catch up.':'Nothing to catch up.'}</>:'Click the last day you have entered.'}</p></div><Button variant="solid" label="Done up to today" disabled={x.upto===TODAY} onClick={()=>setEntry(x.id,TODAY)}/><Button label="Up to yesterday" disabled={x.upto===yday} onClick={()=>setEntry(x.id,yday)}/></div>
+      <div className="row" style={{marginBottom:8}}><h3 className="grow">{MON[m-1]} {y}</h3><Button variant="ghost" icon="left" label="Previous month" onClick={()=>turnM(-1)}/><Button variant="ghost" icon="right" label="Next month" disabled={ym>=TODAY.slice(0,7)} onClick={()=>turnM(1)}/></div>
+      <div className="cal">{['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=><span key={d} className="mut sm">{d}</span>)}{cells.map((d,i)=>{if(!d)return <span key={i}/>;const ok=x.upto&&d<=x.upto,no=!ok&&x.upto&&d<TODAY&&workday(d),state=ok?(d===x.upto?'Done up to here':'Done'):no?'Missing':d===TODAY?'Today':!workday(d)?'Weekend':'';
+        return <button key={d} disabled={d>TODAY} className={(ok?'ok ':'')+(no?'no ':'')+(d===TODAY?'now ':'')+(d===x.upto?'last ':'')+(!workday(d)?'off':'')} aria-label={`${fmt(d)}${state?', '+state:''}. Mark entries done up to here`} onClick={()=>setEntry(x.id,d)}><span className="num">{+d.slice(8)}</span><small>{state}</small></button>})}</div>
+      <p className="mut sm" style={{marginTop:10}}>Click a day to say all entries are done up to and including it.</p>
+      <section className="group"><header><h2>Updates</h2></header><ul className="logl">{(x.entries||[]).slice(0,8).map((e,i)=><li key={i}><Avatar user={e.u}/><div><p>Done up to {fmt(e.upto)}</p><p className="mut sm">{userOf(e.u).name}, {fmt(e.d)}</p></div></li>)}</ul>{!(x.entries||[]).length&&<p className="mut" style={{paddingTop:10}}>No updates yet.</p>}</section>
+    </section></div></div></>;
+}
+
+/* ---------- Team and one person's page ---------- */
+const statsOf=(all,flows,id)=>{const l=all.work.filter(w=>!isDone(w,flows)&&turn(w,flows)===id);return{open:l.length,late:l.filter(w=>dueOf(w)==='late').length,ask:all.work.filter(w=>w.offer&&w.offer.to===id).length,cl:all.clients.filter(x=>x.owner===id).length}};
+function Team(){
+  const{db,flows,me,setMe}=useApp();
+  return <><Top title="Team"/><div className="scrollarea"><div className="tablewrap"><table style={{minWidth:640}}><thead><tr><th>Person</th><th>Access</th><th className="end">Open</th><th className="end">Late</th><th className="end">To accept</th><th className="end">Clients</th><th/></tr></thead><tbody>{USERS.map(u=>{const n=statsOf(db,flows,u.id);return <tr key={u.id}><td><button className="cell" onClick={()=>go('team',u.id)}><Avatar user={u.id}/><span><span className="med" style={{fontSize:14}}>{u.name}</span><br/><span className="mut">{u.job}</span></span></button></td><td>{u.role==='manager'?<Badge label="Admin, sees everything" theme="blue"/>:<Badge label="Own work only"/>}</td><td className="end num">{n.open}</td><td className={'end num '+(n.late?'late':'')}>{n.late}</td><td className="end num">{n.ask}</td><td className="end num">{n.cl}</td><td className="end">{u.id===me.id?<span className="mut sm">You</span>:<Button label="View as" onClick={()=>setMe(u.id)}/>}</td></tr>})}</tbody></table></div>
+    <p className="mut sm" style={{marginTop:14}}>“View as” shows the app the way that person sees it. It is for staging only. In the real app everyone signs in with their own ERPNext user.</p></div></>;
+}
+function PersonPage(){
+  const{db,flows,route,manager,me,setMe,daily,listRef}=useApp();const u=USERS.find(z=>z.id===route.id);const[tab,setTab]=useState('open');
+  if(!u)return <Empty title="Person not found" text="They may have left the team."/>;
+  const n=statsOf(db,flows,u.id),all=db.work.filter(w=>w.who===u.id||turn(w,flows)===u.id||(w.offer&&w.offer.to===u.id)).sort(byDue);
+  const sets={open:all.filter(w=>!isDone(w,flows)&&!(w.offer&&w.offer.to===u.id)),ask:all.filter(w=>w.offer&&w.offer.to===u.id),done:all.filter(w=>isDone(w,flows))},list=sets[tab];listRef.current=list.map(w=>w.id);
+  const cl=db.clients.filter(x=>x.owner===u.id),ent=daily.filter(x=>x.owner===u.id);
+  return <><header className="top"><div className="row">{manager&&<Button variant="ghost" icon="back" label="Back to team" onClick={()=>go('team')}/>}<Avatar user={u.id}/><h1 className="trunc">{u.name}</h1><span className="mut trunc">{u.job}</span></div>{manager&&u.id!==me.id&&<Button label="View as" onClick={()=>setMe(u.id)}/>}</header>
+    <div className="scrollarea"><div className="dash"><div className="tight"><Tabs label="Work" value={tab} onChange={setTab} tabs={[['open',`Open ${sets.open.length}`],['ask',`To accept ${sets.ask.length}`],['done',`Finished ${sets.done.length}`]]}/>{list.map(w=>tab==='ask'&&u.id===me.id?<Offer key={w.id} w={w}/>:<Item key={w.id} w={w}/>)}{!list.length&&<Empty title="Nothing here" text="Work shows up here as it is given out."/>}</div>
+    <div className="cards"><DueChart live={sets.open}/>{ent.length>0&&<Card title="Daily entry">{ent.map(x=><button key={x.id} className="entryrow" onClick={()=>go('entry',x.id)}><span className="trunc">{x.name}</span><Strip x={x}/><Behind x={x}/></button>)}</Card>}<Card title="Clients">{cl.length?cl.map(x=><button key={x.id} className="linkrow" onClick={()=>go('clients',x.id)}>{x.name}<span className="mut sm">{x.city}</span></button>):<p className="mut">Not the accountant for any client.</p>}</Card></div></div></div></>;
 }
 // A button that opens a list of tick boxes. It stays open while ticking; click outside or press Escape to close.
 function FilterMenu({name,opts,on,tick,count}){
@@ -487,25 +638,25 @@ function FilterMenu({name,opts,on,tick,count}){
     {open&&<div className="fpop" role="group" aria-label={name}>{opts.map(([k,label,mark])=>{const c=count(k);return <label key={k} className={'check '+(c?'':'zero')}><input type="checkbox" checked={on.includes(k)} onChange={()=>tick(k)}/>{mark}<span className="trunc">{label}</span><span className="num sm mut">{c}</span></label>})}</div>}</div>;
 }
 function AllWork(){
-  const{db,flows,client,open,move,flt,setFlt}=useApp();
+  const{db,flows,client,open,move,flt,setFlt,manager,listRef}=useApp();
   const[view,setView]=useState('list');const[q,setQ]=useState('');const[over,setOver]=useState('');
   // Ticks in one group widen the result (or), groups narrow it (and). Nothing ticked means everything unfinished.
   const test={kind:(w,l)=>l.includes(w.type),where:(w,l)=>l.includes(whereOf(w,flows)),due:(w,l)=>!isDone(w,flows)&&l.includes(dueOf(w)),who:(w,l)=>l.includes(turn(w,flows))};
   const found=db.work.filter(w=>(titleOf(w,flows)+' '+client(w.client).name+' '+w.id+' '+w.ref).toLowerCase().includes(q.toLowerCase())).sort(byDue);
   const pass=(w,skip)=>Object.keys(test).every(g=>g===skip||!flt[g].length||test[g](w,flt[g]));
   const open1=w=>flt.where.length||view==='board'||!isDone(w,flows);
-  const rows=found.filter(w=>pass(w)&&open1(w));
+  const rows=found.filter(w=>pass(w)&&open1(w));listRef.current=rows.map(w=>w.id);
   const count=(g,k)=>found.filter(w=>pass(w,g)&&(g==='where'||open1(w))&&test[g](w,[k])).length;
   const tick=(g,k)=>setFlt({...flt,[g]:flt[g].includes(k)?flt[g].filter(x=>x!==k):[...flt[g],k]});
   const used=Object.values(flt).reduce((a,l)=>a+l.length,0);
   const one=flt.kind.length===1?flt.kind[0]:'';
-  const groups=[['kind','Kind of work',Object.entries(flows).map(([k,f])=>[k,f.name,<Tile type={k} name={f.icon} small/>])],
+  const groups=[['kind','Kind of work',Object.entries(flows).filter(([k,f])=>!f.off||db.work.some(w=>w.type===k)).map(([k,f])=>[k,f.name,<Tile f={f} small/>])],
     ['where','Next step',Object.entries(WHERE).map(([k,x])=>[k,x[0],<span className={'dot '+x[1]}/>])],
     ['due','Due',Object.entries(DUE).map(([k,x])=>[k,x[0],<span className={'dot '+x[1]}/>])],
-    ['who','Person',USERS.map(u=>[u.id,u.name,<Avatar user={u.id}/>])]];
+    ...(manager?[['who','Person',USERS.map(u=>[u.id,u.name,<Avatar user={u.id}/>])]]:[])];
   // One kind ticked: the board shows that flow's steps and cards can be dragged. Otherwise it groups by who has the next step.
   const lanes=one?flows[one].stages.map(x=>({k:x.k,name:x.name,l:rows.filter(w=>w.stage===x.k)})):Object.entries(WHERE).map(([k,x])=>({k,name:x[0],dot:x[1],l:rows.filter(w=>whereOf(w,flows)===k)}));
-  return <><Top title="All work"><NewButton preset={one?{type:one}:{}}/></Top>
+  return <><Top title={manager?'All work':'My work'}><NewButton preset={one?{type:one}:{}}/></Top>
         <div className="bar"><div className="search"><Icon name="search"/><input className="in" aria-label="Search work" placeholder="Search work or client" value={q} onChange={e=>setQ(e.target.value)}/></div>
           {groups.map(([g,name,opts])=><FilterMenu key={g} name={name} opts={opts} on={flt[g]} tick={k=>tick(g,k)} count={k=>count(g,k)}/>)}
           {used>0&&<Button variant="ghost" label="Clear" onClick={()=>setFlt(NOFILTER)}/>}
@@ -516,47 +667,89 @@ function AllWork(){
             onDragOver={e=>{if(one){e.preventDefault();setOver(L.k)}}} onDragLeave={()=>setOver('')} onDrop={e=>{setOver('');const w=db.work.find(x=>x.id===e.dataTransfer.getData('text'));if(w&&one)move(w,L.k)}}>
             <header>{L.dot&&<span className={'dot '+L.dot}/>}<h3>{L.name}</h3><span className="mut num sm">{L.l.length}</span></header>
             {L.l.map(w=><div key={w.id} className="cardx" role="button" tabIndex={0} draggable={!!one} onDragStart={e=>{e.dataTransfer.setData('text',w.id);e.dataTransfer.effectAllowed='move'}} onClick={()=>open(w.id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(w.id)}}}>
-              <span className="row" style={{alignItems:'flex-start'}}><Tile type={w.type} name={flows[w.type].icon} small/><span className="med">{client(w.client).name}</span></span><span className="mut sm">{one&&!w.subject?w.period:titleOf(w,flows)}{stageOf(w,flows).rule==='docs'&&`, ${w.docs.length-missing(w).length}/${w.docs.length} documents`}</span>
+              <span className="row" style={{alignItems:'flex-start'}}><Tile f={flows[w.type]} small/><span className="med">{client(w.client).name}</span></span><span className="mut sm">{one&&!w.subject?w.period:titleOf(w,flows)}{stageOf(w,flows).rule==='docs'&&`, ${w.docs.length-missing(w).length}/${w.docs.length} documents`}</span>
               <span className="row"><Due w={w} flows={flows}/>{w.urgent&&<Badge label="Urgent" theme="red"/>}<span className="grow"/><Avatar user={turn(w,flows)}/></span></div>)}
           </section>)}</div>}
   </>;
 }
-const Cell=({w})=>{const{flows,open}=useApp();const n=days(w.due),x=WHERE[whereOf(w,flows)],fin=isDone(w,flows),full=`${titleOf(w,flows)}: ${stageOf(w,flows).name}, ${fin?'finished':n<0?lateBy(n):'due '+fmt(w.due)}`;
+const Cell=({w})=>{const{flows,open}=useApp();const n=days(w.due),x=WHERE[whereOf(w,flows)],fin=isDone(w,flows),full=`${titleOf(w,flows)}: ${stageName(w,flows)}, ${fin?'finished':n<0?lateBy(n):'due '+fmt(w.due)}`;
   return <button className="cell" title={full} aria-label={full} onClick={()=>open(w.id)}><Badge label={x[2]} theme={x[1]}/>{!fin&&n<=7&&<span className={'sm '+(n<0?'late':'mut')}>{n<0?-n+'d late':fmt(w.due)}</span>}</button>};
 function Clients(){
-  const{db,flows,manager}=useApp();const[q,setQ]=useState('');const[start,setStart]=useState(false);
-  const cols=['vat','books','payroll','audit','zakat','notice','gr'];
+  const{db,all,flows,kinds,manager}=useApp();const[q,setQ]=useState('');const[start,setStart]=useState(false);const[adding,setAdding]=useState(false);
+  const cols=kinds.map(k=>k[0]).filter(k=>k!=='general');
   const list=db.clients.filter(x=>(x.name+x.ar+x.city).toLowerCase().includes(q.toLowerCase()));
   const pick=(cl,t)=>{const l=db.work.filter(w=>w.client===cl&&w.type===t).sort(byDue);return l.find(w=>!isDone(w,flows))||l[l.length-1]};
-  return <><Top title="Clients">{manager&&db.clients.length>0&&<Button label="Start December work" onClick={()=>setStart(true)}/>}</Top>
+  const none=(x,t)=>x.services.includes(t)&&!all.work.some(w=>w.client===x.id&&w.type===t)?'Not started':<span aria-label="No work">–</span>;
+  return <><Top title="Clients">{manager&&db.clients.length>0&&<Button label="Start December work" onClick={()=>setStart(true)}/>}<Button variant="solid" iconLeft="plus" label="Add client" onClick={()=>setAdding(true)}/></Top>
     <div className="bar"><div className="search"><Icon name="search"/><input className="in" aria-label="Search clients" placeholder="Search clients" value={q} onChange={e=>setQ(e.target.value)}/></div><span className="mut sm">Shows who has the next step. Dates appear when work is late or due within 7 days.</span></div>
     <div className="scrollarea">{list.length?<div className="tablewrap"><table className="matrix"><thead><tr><th>Client</th>{cols.map(k=><th key={k}>{flows[k].name}</th>)}</tr></thead><tbody>
       {list.map(x=><tr key={x.id}><td><button className="cell" onClick={()=>go('clients',x.id)}><span className="med" style={{fontSize:14}}>{x.name}</span></button></td>
-        {cols.map(t=>{const w=pick(x.id,t);return <td key={t}>{w?<Cell w={w}/>:<span className="mut sm">{x.services.includes(t)?'Not started':<span aria-label="No work">–</span>}</span>}</td>})}</tr>)}
-    </tbody></table></div>:<Empty title="No clients found" text={q?'Try another name or city.':'Clients come from the Customer list in ERPNext.'}/>}</div>
-    {start&&<StartMonth onClose={()=>setStart(false)}/>}
+        {cols.map(t=>{const w=pick(x.id,t);return <td key={t}>{w?<Cell w={w}/>:<span className="mut sm">{none(x,t)}</span>}</td>})}</tr>)}
+    </tbody></table></div>:<Empty title="No clients found" text={q?'Try another name or city.':'Add your first client to get going.'}/>}</div>
+    {start&&<StartMonth onClose={()=>setStart(false)}/>}{adding&&<ClientForm onClose={()=>setAdding(false)}/>}
   </>;
 }
-// Creates the recurring work for every package client in one go.
+// Add or edit a client. In the real app this creates or updates the Customer, Contact and Address in ERPNext.
+function ClientForm({x,onClose}){
+  const{all,flows,kinds,me,manager,addClient,setClient}=useApp();
+  const[o,setO]=useState(()=>({name:'',ar:'',contact:'',phone:'',email:'',wa:'',address:'',city:'',cr:'',vatno:'',vat:'quarterly',owner:me.id,services:[],...x}));const set=(k,v)=>setO({...o,[k]:v});
+  const reg=kinds.filter(([,f])=>['month','vat'].includes(f.repeat)),nm=o.name.trim();
+  const bad=!nm?'Enter the client name.':all.clients.some(c=>c.id!==o.id&&c.name.toLowerCase()===nm.toLowerCase())?'A client with this name already exists.':o.email&&!/^\S+@\S+\.\S+$/.test(o.email)?'Check the email address.':'';
+  const F=(k,label,p={})=><Field label={label}><input className="in" value={o[k]} onChange={e=>set(k,e.target.value)} {...p}/></Field>;
+  const done=()=>{const n={...o,name:nm};onClose();if(x)setClient(x.id,n,'Client updated');else go('clients',addClient(n))};
+  return <Dialog title={x?'Edit client':'Add client'} className="modal broad" onClose={onClose} footer={<><span className="grow mut sm" style={{alignSelf:'center'}}>{bad}</span><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" disabled={!!bad} label={x?'Save':'Add client'} onClick={done}/></>}>
+    <div className="two">{F('name','Client name',{autoFocus:true})}{F('ar','Arabic name',{dir:'auto'})}</div>
+    <h3>Contact</h3><div className="two">{F('contact','Contact person')}{F('phone','Phone number',{type:'tel',placeholder:'+966'})}{F('email','Email',{type:'email'})}{F('wa','WhatsApp group ID or invite link')}{F('address','Address')}{F('city','City')}</div>
+    <h3>Registration</h3><div className="two">{F('cr','CR number',{inputMode:'numeric'})}{F('vatno','VAT number',{inputMode:'numeric'})}<Field label="VAT period"><Select value={o.vat} onChange={v=>set('vat',v)} options={[['monthly','Monthly'],['quarterly','Quarterly']]}/></Field>{manager&&<Field label="Accountant"><Select value={o.owner} onChange={v=>set('owner',v)} options={USERS.map(u=>[u.id,u.name])}/></Field>}</div>
+    <h3>Regular work</h3><div className="row wrap" style={{gap:'4px 18px'}}>{reg.map(([k,f])=><label className="check" key={k}><input type="checkbox" checked={o.services.includes(k)} onChange={()=>set('services',o.services.includes(k)?o.services.filter(z=>z!==k):[...o.services,k])}/>{f.name}</label>)}</div>
+  </Dialog>;
+}
+// Creates the recurring work for every client in one go.
 function StartMonth({onClose}){
   const{db,flows,createWork}=useApp();
-  const all=useMemo(()=>db.clients.flatMap(x=>x.services.map(t=>({x,t,period:periodsFor(t,x)[0]}))).filter(o=>!db.work.some(w=>w.client===o.x.id&&w.type===o.t&&w.period===o.period)),[]);
+  const all=useMemo(()=>db.clients.flatMap(x=>x.services.filter(t=>flows[t]&&!flows[t].off).map(t=>({x,t,period:periodsFor(flows[t],x)[0]}))).filter(o=>o.period&&!db.work.some(w=>w.client===o.x.id&&w.type===o.t&&w.period===o.period)),[]);
   const[off,setOff]=useState([]);const on=all.filter((_,i)=>!off.includes(i));
-  return <Dialog title="Start December work" onClose={onClose} footer={<><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" disabled={!on.length} label={`Create ${on.length}`} onClick={()=>{createWork(on.map(o=>({type:o.t,client:o.x.id,period:o.period,due:dueFor(o.t,o.period),who:o.x.owner,rev:'huda'})));onClose()}}/></>}>
-    <p className="mut">{all.length?'These are in a client’s monthly package and have not been started.':'Everything in the monthly packages has been started.'}</p>
-    <div>{all.map((o,i)=><label className="check doc" key={i}><input type="checkbox" checked={!off.includes(i)} onChange={()=>setOff(off.includes(i)?off.filter(z=>z!==i):[...off,i])}/><span className="grow"><span className="med">{flows[o.t].name}, {o.period}</span><br/><span className="mut sm">{o.x.name}, due {fmt(dueFor(o.t,o.period))}</span></span><Avatar user={o.x.owner}/></label>)}</div>
+  return <Dialog title="Start December work" onClose={onClose} footer={<><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" disabled={!on.length} label={`Create ${on.length}`} onClick={()=>{createWork(on.map(o=>({type:o.t,client:o.x.id,period:o.period,due:dueFor(flows[o.t],o.period),who:o.x.owner,rev:o.x.owner==='huda'?'nadia':'huda'})));onClose()}}/></>}>
+    <p className="mut">{all.length?'This is clients’ regular work that has not been started. Each accountant has to accept theirs.':'All regular work has been started.'}</p>
+    <div>{all.map((o,i)=><label className="check doc" key={i}><input type="checkbox" checked={!off.includes(i)} onChange={()=>setOff(off.includes(i)?off.filter(z=>z!==i):[...off,i])}/><span className="grow"><span className="med">{flows[o.t].name}, {o.period}</span><br/><span className="mut sm">{o.x.name}, due {fmt(dueFor(flows[o.t],o.period))}</span></span><Avatar user={o.x.owner}/></label>)}</div>
   </Dialog>;
 }
 function ClientPage(){
-  const{db,flows,route,manager}=useApp();const x=db.clients.find(z=>z.id===route.id);const[fin,setFin]=useState(false);
-  if(!x)return <Empty title="Client not found" text="It may have been removed or renamed."><Button label="Back to clients" onClick={()=>go('clients')}/></Empty>;
-  const all=db.work.filter(w=>w.client===x.id).sort(byDue),list=all.filter(w=>fin===isDone(w,flows));
-  const inv=db.invoices.filter(i=>i.client===x.id),owed=inv.filter(i=>!i.paid&&!i.draft).reduce((a,i)=>a+total(i),0);
-  return <><header className="top"><div className="row"><Button variant="ghost" icon="back" label="Back to clients" onClick={()=>go('clients')}/><h1 className="trunc">{x.name}</h1></div><NewButton preset={{client:x.id}}/></header>
-    <div className="scrollarea"><dl className="dl" style={{maxWidth:620}}><dt>Arabic name</dt><dd dir="auto" style={{textAlign:'left'}}>{x.ar}</dd><dt>Contact</dt><dd>{x.contact}</dd><dt>VAT period</dt><dd>{x.vat==='monthly'?'Monthly':'Quarterly'}</dd><dt>Package</dt><dd>{x.services.length?x.services.map(k=>flows[k].name).join(', '):'No monthly package'}{BILLING&&manager&&x.pkg>0&&`, ${sar(x.pkg)} a month`}</dd><dt>Accountant</dt><dd>{userOf(x.owner).name}</dd>{BILLING&&manager&&<><dt>Owes us</dt><dd className="num">{owed?sar(owed):'Nothing'}</dd></>}</dl>
-      <section className="group"><Tabs label="Work" value={fin} onChange={setFin} tabs={[[false,'Open work'],[true,'Finished']]}/>{list.map(w=><Item key={w.id} w={w} own/>)}{!list.length&&<Empty title={fin?'No finished work yet':'No open work'} text={fin?'Finished work is kept here.':'Start something for this client with New work.'}/>}</section>
-      {BILLING&&manager&&inv.length>0&&<section className="group"><header><h2>Invoices</h2></header><Invoices list={inv}/></section>}
-    </div></>;
+  const{db,flows,route,manager,listRef,daily}=useApp();const x=db.clients.find(z=>z.id===route.id);const[tab,setTab]=useState('open');const[edit,setEdit]=useState(false);
+  if(!x)return <Empty title="Client not found" text="It may have been removed, or it is not one of your clients."><Button label="Back to clients" onClick={()=>go('clients')}/></Empty>;
+  const all=db.work.filter(w=>w.client===x.id).sort(byDue),open=all.filter(w=>!isDone(w,flows)),fin=all.filter(w=>isDone(w,flows)),list=tab==='open'?open:fin;listRef.current=list.map(w=>w.id);
+  const inv=db.invoices.filter(i=>i.client===x.id);
+  return <><header className="top"><div className="row"><Button variant="ghost" icon="back" label="Back to clients" onClick={()=>go('clients')}/><h1 className="trunc">{x.name}</h1></div><div className="row"><Button label="Edit" onClick={()=>setEdit(true)}/><NewButton preset={{client:x.id}}/></div></header>
+    <div className="scrollarea"><div className="dash client"><div className="tight">
+      <Tabs label="Client" value={tab} onChange={setTab} tabs={[['open',`Open work ${open.length}`],['done',`Finished ${fin.length}`],['logins',`Logins ${(x.logins||[]).length}`]]}/>
+      {tab==='logins'?<Logins x={x}/>:<>{list.map(w=><Item key={w.id} w={w} own/>)}{!list.length&&<Empty title={tab==='done'?'No finished work yet':'No open work'} text={tab==='done'?'Finished work is kept here.':'Start something for this client with New work.'}/>}</>}
+      {BILLING&&manager&&inv.length>0&&<section className="group"><header><h2>Invoices</h2></header><Invoices list={inv}/></section>}</div>
+      <div className="cards"><Card title="Contact"><Contact x={x}/></Card>
+        <Card title="Registration"><dl className="dl"><dt>CR number</dt><Copy v={x.cr}/><dt>VAT number</dt><Copy v={x.vatno}/><dt>VAT period</dt><dd>{x.vat==='monthly'?'Monthly':'Quarterly'}</dd><dt>Regular work</dt><dd>{x.services.filter(k=>flows[k]).map(k=>flows[k].name).join(', ')||'None'}</dd><dt>Accountant</dt><dd>{userOf(x.owner).name}</dd></dl></Card>
+        {daily.some(z=>z.id===x.id)&&<Card title="Daily entry"><button className="entryrow" onClick={()=>go('entry',x.id)}><span className="trunc">{x.upto?'Up to '+fmt(x.upto):'No date yet'}</span><Strip x={x}/><Behind x={x}/></button></Card>}</div></div></div>
+    {edit&&<ClientForm x={x} onClose={()=>setEdit(false)}/>}</>;
+}
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;(document.querySelector('dialog[open]')||document.body).append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}};
+const Copy=({v,href,dots})=>{const{say}=useApp();return <dd className="copy">{v?<>{href?<a href={href}>{v}</a>:<span className="num">{dots?'••••••••':v}</span>}<Button variant="ghost" icon="copy" label="Copy" onClick={async()=>say(await copyText(v)?'Copied':'Could not copy')}/></>:<span className="mut">Not added</span>}</dd>};
+const Contact=({x})=><dl className="dl"><dt>Arabic name</dt><dd dir="auto" style={{textAlign:'left'}}>{x.ar||<span className="mut">Not added</span>}</dd><dt>Person</dt><dd>{x.contact||<span className="mut">Not added</span>}</dd><dt>Phone</dt><Copy v={x.phone} href={'tel:'+(x.phone||'').replace(/\s/g,'')}/><dt>Email</dt><Copy v={x.email} href={'mailto:'+x.email}/><dt>WhatsApp group</dt><Copy v={x.wa}/><dt>Address</dt><dd>{[x.address,x.city].filter(Boolean).join(', ')||<span className="mut">Not added</span>}</dd></dl>;
+// Client logins. The real app must keep these in an encrypted ERPNext Password field and log every view on the server.
+function Logins({x}){
+  const{setClient,me,manager}=useApp();const[form,setForm]=useState(null);const[show,setShow]=useState('');const l=x.logins||[];
+  const seen=(p,what)=>setClient(x.id,c=>({seen:[{u:me.id,d:TODAY,x:what+' the '+p.portal+' password'},...(c.seen||[])].slice(0,20)}));
+  const{say}=useApp();
+  return <div style={{paddingTop:12}}><p className="notice">Staging only: don’t type real passwords here. They are not encrypted on this page.</p>
+    {l.map(p=><div className="login" key={p.id}><div className="grow"><span className="med">{p.portal}</span>{p.note&&<span className="mut sm"> {p.note}</span>}<dl className="dl" style={{paddingTop:6}}><dt>User name</dt><Copy v={p.user}/><dt>Password</dt><dd className="copy"><span className="num">{show===p.id?p.pass:'••••••••'}</span><Button variant="ghost" icon="eye" label={show===p.id?'Hide password':'Show password'} aria-pressed={show===p.id} onClick={()=>{if(show===p.id)return setShow('');setShow(p.id);seen(p,'Opened')}}/><Button variant="ghost" icon="copy" label="Copy password" onClick={async()=>{if(await copyText(p.pass)){seen(p,'Copied');say('Password copied')}else say('Could not copy')}}/></dd></dl></div><Button label="Edit" onClick={()=>setForm(p)}/></div>)}
+    {!l.length&&<Empty title="No logins saved" text="Keep this client’s portal logins here, such as ZATCA, Qiwa or GOSI."/>}
+    <div style={{paddingTop:12}}><Button iconLeft="plus" label="Add login" onClick={()=>setForm({portal:'',user:'',pass:'',note:''})}/></div>
+    {manager&&(x.seen||[]).length>0&&<section className="group"><header><h2>Who opened passwords</h2></header><ul className="logl">{x.seen.slice(0,6).map((e,i)=><li key={i}><Avatar user={e.u}/><div><p>{e.x}</p><p className="mut sm">{userOf(e.u).name}, {fmt(e.d)}</p></div></li>)}</ul></section>}
+    {form&&<LoginForm x={x} p={form} onClose={()=>setForm(null)}/>}</div>;
+}
+function LoginForm({x,p,onClose}){
+  const{setClient}=useApp();const[o,setO]=useState(p);const F=(k,label,r={})=><Field label={label}><input className="in" autoComplete="off" value={o[k]} onChange={e=>setO({...o,[k]:e.target.value})} {...r}/></Field>;
+  const put=()=>{onClose();setClient(x.id,c=>({logins:p.id?c.logins.map(z=>z.id===p.id?o:z):[...(c.logins||[]),{...o,id:'L'+Date.now()}]}),p.id?'Login updated':'Login added')};
+  return <Dialog title={p.id?'Edit login':'Add login'} onClose={onClose} footer={<>{p.id&&<Button size="md" variant="ghost" label="Remove" onClick={()=>{onClose();setClient(x.id,c=>({logins:c.logins.filter(z=>z.id!==p.id)}),'Login removed')}}/>}<span className="grow"/><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" label="Save" disabled={!o.portal.trim()||!o.user.trim()} onClick={put}/></>}>
+    {F('portal','Portal',{list:'portals',autoFocus:true})}<datalist id="portals">{['ZATCA','Qiwa','GOSI','Mudad','Muqeem','Absher Business','Ministry of Commerce','Bank portal','Accounting software'].map(z=><option key={z} value={z}/>)}</datalist>
+    <div className="two">{F('user','User name')}{F('pass','Password',{type:'password',autoComplete:'new-password'})}</div>{F('note','Note',{placeholder:'For example, whose phone gets the code'})}</Dialog>;
 }
 const InvBadge=({i})=>i.draft?<Badge label="Draft"/>:i.paid?<Badge label="Paid" theme="green"/>:days(i.due)<0?<Badge label="Overdue" theme="red"/>:<Badge label="Unpaid" theme="amber"/>;
 const Invoices=({list,showClient})=>{const{client}=useApp();return <div className="tablewrap"><table style={{minWidth:640}}><thead><tr><th>Invoice</th>{showClient&&<th>Client</th>}<th>For</th><th>Due</th><th className="end">Total with VAT</th><th>Status</th></tr></thead><tbody>{list.map(i=><tr key={i.id}><td className="num sm">{i.id}</td>{showClient&&<td>{client(i.client).name}</td>}<td>{i.what}</td><td className="mut">{fmt(i.due)}</td><td className="end num">{sar(total(i))}</td><td><InvBadge i={i}/></td></tr>)}</tbody></table></div>};
@@ -576,15 +769,22 @@ function Billing(){
       {tab==='inv'&&(db.invoices.length?<Invoices list={db.invoices} showClient/>:<Empty title="No invoices yet" text="Invoices come from ERPNext."/>)}
     </div></>;
 }
+const REPEAT={month:'Every month',vat:'Every VAT period',year:'Every year',once:'When needed'};
+const DUEM={eom:'Last day of the next month',end:'Days after the period ends',today:'Days after it is created'};
 function Flows(){
-  const{db,flows,commit,say}=useApp();const[k,setK]=useState('vat');const[nd,setNd]=useState('');const f=flows[k],last=f.stages.length-1;
-  const save=(ch,text)=>commit({...db,flows:{...flows,[k]:{...f,...ch}}},text);
+  const{db,flows,kinds,save:store,say}=useApp();const[sel,setK]=useState('vat');const[nd,setNd]=useState('');const[adding,setAdding]=useState(false);const[rm,setRm]=useState(false);
+  const k=flows[sel]&&!flows[sel].off?sel:kinds[0][0],f=flows[k],last=f.stages.length-1,gone=Object.entries(flows).filter(([,x])=>x.off);
+  const save=(ch,text)=>store({flows:{...flows,[k]:{...f,...ch}}},text);
   const setSt=(i,ch)=>save({stages:f.stages.map((x,j)=>j===i?{...x,...ch}:x)});
   const swap=(i,j)=>{const a=[...f.stages];[a[i],a[j]]=[a[j],a[i]];save({stages:a})};
   const del=i=>{if(db.work.some(w=>w.type===k&&w.stage===f.stages[i].k))return say('Some work is in this step. Move it first.');save({stages:f.stages.filter((_,j)=>j!==i)},'Step removed')};
-  return <><Top title="Flows"/><div className="scrollarea"><div className="split">
-    <nav aria-label="Kinds of work">{Object.entries(flows).map(([id,x])=><button key={id} className="nav" aria-current={id===k} onClick={()=>setK(id)}><Tile type={id} name={x.icon} small/><span>{x.name}</span></button>)}</nav>
+  const used=db.work.filter(w=>w.type===k),open=used.filter(w=>!isDone(w,flows)).length;
+  const remove=()=>{setRm(false);if(used.length)return save({off:true},f.name+' removed');const n={...flows};delete n[k];store({flows:n,clients:db.clients.map(x=>({...x,services:x.services.filter(t=>t!==k)}))},f.name+' removed')};
+  return <><Top title="Kinds of work"><Button variant="solid" iconLeft="plus" label="Add kind" onClick={()=>setAdding(true)}/></Top><div className="scrollarea"><div className="split">
+    <nav aria-label="Kinds of work">{kinds.map(([id,x])=><button key={id} className="nav" aria-current={id===k} onClick={()=>setK(id)}><Tile f={x} small/><span>{x.name}</span></button>)}
+      {gone.length>0&&<div className="gone"><p className="mut sm">Removed</p>{gone.map(([id,x])=><div className="row" key={id}><span className="mut grow trunc">{x.name}</span><Button variant="ghost" label="Bring back" onClick={()=>{store({flows:{...flows,[id]:{...x,off:false}}},x.name+' is back');setK(id)}}/></div>)}</div>}</nav>
     <div className="col" style={{gap:28}}>
+      <section className="row wrap"><Tile f={f}/><input className="in" style={{maxWidth:260}} aria-label="Name of this kind of work" value={f.name} onChange={e=>save({name:e.target.value})}/><span className="mut sm grow">{open} open, {used.length-open} finished</span><Button label="Remove" disabled={kinds.length<2} onClick={()=>setRm(true)}/></section>
       <section><h2>Steps</h2><div style={{marginTop:6}}>
         <div className="stage h"><span/><span>Step</span><span>Waiting on</span><span>To finish it</span><span/></div>
         {f.stages.map((x,i)=><div className="stage" key={x.k}><span className="mut num">{i+1}</span><input className="in" aria-label={`Name of step ${i+1}`} value={x.name} onChange={e=>setSt(i,{name:e.target.value})}/>
@@ -593,54 +793,79 @@ function Flows(){
       </div><div style={{marginTop:10}}><Button iconLeft="plus" label="Add step" onClick={()=>save({stages:[...f.stages.slice(0,last),s('s'+Date.now(),'New step'),f.stages[last]]})}/></div></section>
       <section><h2>Documents to collect</h2><div style={{marginTop:6}}>{f.docs.map((d,i)=><div className="doc" key={i}><span className="grow">{d.n}</span><span style={{width:190,flex:'none'}}><Select aria-label={'Source of '+d.n} style={{width:'100%'}} value={d.src} onChange={v=>save({docs:f.docs.map((z,j)=>j===i?{...z,src:v}:z)})} options={[['client','Client sends it'],['portal','We fetch it from portal']]}/></span><Button variant="ghost" icon="x" label={'Remove '+d.n} onClick={()=>save({docs:f.docs.filter((_,j)=>j!==i)},'Document removed')}/></div>)}</div>
         <form className="row" style={{marginTop:10}} onSubmit={e=>{e.preventDefault();if(nd.trim()){save({docs:[...f.docs,{n:nd.trim(),src:'client'}]});setNd('')}}}><input className="in" style={{maxWidth:260}} aria-label="New document" placeholder="Document name" value={nd} onChange={e=>setNd(e.target.value)}/><button className="btn subtle">Add</button></form></section>
-      <section><h2>Defaults</h2><dl className="dl"><dt>Due date</dt><dd>{f.due}</dd>{BILLING&&<><dt>Billing</dt><dd><Select aria-label="Billing" style={{maxWidth:260}} value={f.bill} onChange={v=>save({bill:v})} options={Object.entries(BILL)}/></dd></>}</dl><p className="mut sm" style={{marginTop:14}}>Changes to documents{BILLING&&' and billing'} apply to new work only. Changes to steps apply to all work.</p></section>
-    </div></div></div></>;
+      <section><h2>Defaults</h2><div className="two" style={{marginTop:10,maxWidth:560}}><Field label="Repeats"><Select value={f.repeat} onChange={v=>save({repeat:v})} options={Object.entries(REPEAT)}/></Field><Field label="Goes to"><Select value={f.who||''} onChange={v=>save({who:v})} options={[['','The client’s accountant'],...USERS.map(u=>[u.id,u.name])]}/></Field>
+        <Field label="Due date"><Select value={f.due.m} onChange={v=>save({due:{...f.due,m:v}})} options={Object.entries(DUEM)}/></Field>{f.due.m!=='eom'&&<Field label="Days"><input className="in" type="number" min="1" value={f.due.n} onChange={e=>save({due:{...f.due,n:Math.max(1,+e.target.value||1)}})}/></Field>}</div>
+        <label className="check" style={{marginTop:12}}><input type="checkbox" checked={!!f.daily} onChange={e=>save({daily:e.target.checked})}/>Has daily entry, so its clients appear in the daily entry calendar</label>
+        {BILLING&&<Field label="Billing"><Select style={{maxWidth:260}} value={f.bill} onChange={v=>save({bill:v})} options={Object.entries(BILL)}/></Field>}<p className="mut sm" style={{marginTop:14}}>Changes to documents{BILLING&&', billing'} and defaults apply to new work only. Changes to steps apply to all work.</p></section>
+    </div></div></div>
+    {adding&&<KindForm onClose={()=>setAdding(false)} onDone={setK}/>}
+    {rm&&<Dialog title={`Remove ${f.name}?`} onClose={()=>setRm(false)} footer={<><Button size="md" label="Cancel" onClick={()=>setRm(false)}/><Button size="md" variant="solid" label="Remove" onClick={remove}/></>}><p>{used.length?`Nobody can start new ${f.name} work. The ${used.length} existing ${used.length===1?'piece stays':'pieces stay'} where they are, and you can bring this kind back later.`:'Nothing uses it yet, so it is deleted with its steps and documents.'}</p></Dialog>}</>;
+}
+function KindForm({onClose,onDone}){
+  const{flows,save}=useApp();const[o,setO]=useState({name:'',icon:'folder',hue:'blue',repeat:'month'});const nm=o.name.trim(),dup=Object.values(flows).some(f=>f.name.toLowerCase()===nm.toLowerCase());
+  const make=()=>{const k='k'+Date.now();onClose();save({flows:{...flows,[k]:{...o,name:nm,bill:'package',due:{m:o.repeat==='once'?'today':'end',n:14},docs:[],stages:[s('todo','To do'),s('doing','Doing'),s('review','Review','us','review'),s('done','Done')]}}},nm+' added');onDone(k)};
+  return <Dialog title="Add a kind of work" onClose={onClose} footer={<><span className="grow mut sm" style={{alignSelf:'center'}}>{dup&&nm?'This name is already used, or was removed. Bring it back instead.':''}</span><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" label="Add" disabled={!nm||dup} onClick={make}/></>}>
+    <Field label="Name"><input className="in" autoFocus value={o.name} onChange={e=>setO({...o,name:e.target.value})}/></Field>
+    <Field label="Repeats"><Select value={o.repeat} onChange={v=>setO({...o,repeat:v})} options={Object.entries(REPEAT)}/></Field>
+    <div className="field"><span>Icon</span><div className="row wrap" role="group" aria-label="Icon">{['folder','users','clipboard','receipt','landmark','stamp','percent','book','building','calendar'].map(i=><button type="button" key={i} className="swatch" aria-pressed={o.icon===i} aria-label={i} onClick={()=>setO({...o,icon:i})}><Tile f={{...o,icon:i}}/></button>)}</div></div>
+    <div className="field"><span>Colour</span><div className="row wrap" role="group" aria-label="Colour">{['blue','green','violet','orange','teal','pink','cyan'].map(h=><button type="button" key={h} className="swatch" aria-pressed={o.hue===h} aria-label={h} onClick={()=>setO({...o,hue:h})}><Tile f={{...o,hue:h}}/></button>)}</div></div>
+    <p className="mut sm">It starts with four steps: To do, Doing, Review and Done. You can change them next.</p></Dialog>;
 }
 
-/* ---------- Task drawer ---------- */
+/* ---------- Task window: sections on the left, details on the right, the next action always at the bottom ---------- */
 function Task({w}){
-  const{flows,client,route,me,patch,move,manager,say}=useApp();
-  const f=flows[w.type],i=idx(w,f),st=f.stages[i],fin=i===f.stages.length-1,nxt=f.stages[i+1],why=fin?'':blocked(w,st,me);
-  const[tab,setTab]=useState(w.docs.length?'docs':'details');const[ask,setAsk]=useState(false);const[note,setNote]=useState('');const[ret,setRet]=useState(null);
-  const close=()=>go(route.page,route.id);const hrs=w.time.reduce((a,t)=>a+t.h,0);
+  const{flows,route,listRef,open}=useApp();const[tab,setTab]=useState('main');const close=()=>go(route.page,route.id);
+  const ids=listRef.current,at=ids.indexOf(w.id),step=n=>open(ids[at+n]);
+  return <Dialog title={titleOf(w,flows)} className="task" onClose={close}><TaskBody key={w.id} {...{w,tab,setTab,close,ids,at,step}}/></Dialog>;
+}
+function TaskBody({w,tab,setTab,close,ids,at,step}){
+  const{db,flows,client,me,patch,move,manager,say,accept,release}=useApp();
+  const f=flows[w.type],i=idx(w,f),st=f.stages[i],fin=i===f.stages.length-1,nxt=f.stages[i+1],why=fin?'':blocked(w,st,me),edit=mayEdit(w,me);
+  const[pop,setPop]=useState('');const[note,setNote]=useState('');const[ret,setRet]=useState(null);
+  const hrs=w.time.reduce((a,t)=>a+t.h,0),x=db.clients.find(z=>z.id===w.client),o=w.offer,forMe=o&&o.to===me.id;
   const setDoc=(n,v)=>patch(w.id,{docs:w.docs.map((d,j)=>j===n?{...d,st:v}:d)});
-  return <Dialog title={titleOf(w,flows)} className="drawer" onClose={close}>
-    <div className="dhead"><Tile type={w.type} name={f.icon}/><div className="grow"><h1>{titleOf(w,flows)} {w.urgent&&<Badge label="Urgent" theme="red"/>}</h1><p className="mut"><button className="mut" style={{textDecoration:'underline',textUnderlineOffset:3}} onClick={()=>go('clients',w.client)}>{client(w.client).name}</button> · <Due w={w} flows={flows}/></p></div><Button variant="ghost" icon="x" label="Close" onClick={close}/></div>
-    <ol className={'steps '+(fin?'fin':'')} aria-label={`Step ${i+1} of ${f.stages.length}`}>{f.stages.map((x,j)=><li key={x.k} className={j<i?'done':j===i?'now':''} aria-current={j===i?'step':undefined}>{x.name}</li>)}</ol>
-    <section className="next">
-      <div className="row"><div className="grow"><h2>{st.name}</h2><p className="mut sm">{fin?'Finished'+(w.ref?`, reference ${w.ref}`:''):`Step ${i+1} of ${f.stages.length}`+(st.on!=='us'?`, waiting on ${ON[st.on].toLowerCase()}`:`, with ${userOf(turn(w,flows)).name}`)}</p><p className="mut sm around">{[i>0&&'Before: '+f.stages[i-1].name,nxt&&'After: '+nxt.name].filter(Boolean).join('. ')}</p></div>
-        {i>0&&st.rule!=='review'&&<Button variant="ghost" label="Go back" onClick={()=>move(w,f.stages[i-1].k)}/>}</div>
-      {!fin&&<>
-        {st.rule==='docs'&&<div className="row wrap"><span className="grow">{missing(w).length?`${missing(w).length} of ${w.docs.length} documents missing`:'All documents are in'}</span>{missing(w).length>0&&<Button label="Write request" iconLeft="copy" onClick={()=>setAsk(true)}/>}</div>}
-        {st.rule==='approval'&&<label className="check"><input type="checkbox" checked={w.approved} onChange={e=>patch(w.id,{approved:e.target.checked},e.target.checked?'Recorded client approval':'Removed client approval')}/>The client has approved this</label>}
-        {st.rule==='ref'&&<Field label="Reference number from the portal"><input className="in" value={w.ref} onChange={e=>patch(w.id,{ref:e.target.value})}/></Field>}
-        {st.rule==='fee'&&<Field label="Government fee (SAR)"><input className="in" type="number" min="0" inputMode="decimal" value={w.gov||''} onChange={e=>patch(w.id,{gov:Math.max(0,+e.target.value)})}/></Field>}
-        {ret!==null&&<Field label="What needs to be fixed?"><textarea className="in" rows="2" autoFocus value={ret} onChange={e=>setRet(e.target.value)}/></Field>}
-        <div className="row wrap">{st.rule==='review'?(why?<p className="mut">{why}.</p>:ret===null?<><Button size="md" variant="solid" label="Approve" onClick={()=>move(w,nxt.k,'Approved the review')}/><Button size="md" label="Send back" onClick={()=>setRet('')}/></>:<><Button size="md" variant="solid" label="Send back" disabled={!ret.trim()} onClick={()=>{move(w,f.stages[Math.max(0,i-1)].k,'Sent back: '+ret.trim());setRet(null)}}/><Button size="md" label="Cancel" onClick={()=>setRet(null)}/></>)
-          :<><Button size="md" variant="solid" disabled={!!why} label={i+1===f.stages.length-1?`Finish: ${nxt.name.toLowerCase()}`:`Next: ${nxt.name}`} onClick={()=>move(w,nxt.k)}/>{why&&st.rule!=='docs'&&<span className="mut sm">{why}</span>}</>}</div>
-      </>}
-    </section>
-    <div style={{padding:'0 20px'}}><Tabs label="Work details" value={tab} onChange={setTab} tabs={[...(w.docs.length?[['docs',`Documents ${w.docs.length-missing(w).length}/${w.docs.length}`]]:[]),['details','Details'],['time',`Time ${hrs?hrs+' h':''}`],['log','Activity']]}/></div>
+  const tabs=[['main','Overview','clipboard'],...(w.docs.length?[['docs','Documents','folder',`${w.docs.length-missing(w).length}/${w.docs.length}`]]:[]),['time','Time','clock',hrs?hrs+' h':''],['log','Activity','chat',w.log.length],...(x?[['client','Client','building'],['logins','Logins','key',(x.logins||[]).length||'']]:[])];
+  const now=tabs.some(t=>t[0]===tab)?tab:'main';
+  return <>
+    <div className="dhead"><Tile f={f}/><div className="grow"><h1 className="trunc">{titleOf(w,flows)} {w.urgent&&<Badge label="Urgent" theme="red"/>}</h1><p className="mut sm trunc"><button className="link" onClick={()=>go('clients',w.client)}>{client(w.client).name}</button> · {fin?'Finished':<Due w={w} flows={flows}/>}</p></div>
+      {at>=0&&ids.length>1&&<span className="row pager"><Button variant="ghost" icon="left" label="Previous work" disabled={at<1} onClick={()=>step(-1)}/><span className="mut sm num">{at+1} of {ids.length}</span><Button variant="ghost" icon="right" label="Next work" disabled={at>=ids.length-1} onClick={()=>step(1)}/></span>}
+      <Button variant="ghost" icon="link" label="Copy link" onClick={async()=>say(await copyText(location.href)?'Link copied':'Could not copy')}/><Button variant="ghost" icon="x" label="Close" onClick={close}/></div>
+    <ol className="steps" aria-label={`Step ${i+1} of ${f.stages.length}`}>{f.stages.map((z,j)=><li key={z.k} className={j<i?'done':j===i?'now':''} aria-current={j===i?'step':undefined}>{z.name}</li>)}</ol>
+    <div className="tbody"><nav className="tnav" aria-label="Sections">{tabs.map(([k,t,ic,n])=><button key={k} className="nav" aria-current={now===k?'page':undefined} onClick={()=>setTab(k)}><Icon name={ic}/><span>{t}</span>{n?<span className="n num">{n}</span>:null}</button>)}</nav>
     <div className="dscroll">
-      {tab==='docs'&&w.docs.map((d,n)=><div className="doc" key={n}><span className="grow">{d.n}{d.src==='portal'&&<><br/><span className="mut sm">We can fetch this from the portal</span></>}</span><Select aria-label={'Status of '+d.n} value={d.st} onChange={v=>setDoc(n,v)} options={['Pending','Partial','Received','Not required']}/></div>)}
-      {tab==='details'&&<dl className="dl"><dt>Assigned to</dt><dd><Select aria-label="Assigned to" value={w.who} onChange={v=>v===w.rev?say('The reviewer must be someone else'):patch(w.id,{who:v},'Assigned to '+userOf(v).name)} options={USERS.map(u=>[u.id,u.name])}/></dd>
-        <dt>Reviewer</dt><dd><Select aria-label="Reviewer" value={w.rev} onChange={v=>v===w.who?say('The reviewer must be someone else'):patch(w.id,{rev:v},'Reviewer is now '+userOf(v).name)} options={USERS.map(u=>[u.id,u.name])}/></dd>
-        <dt>Due date</dt><dd><input className="in" type="date" aria-label="Due date" value={w.due} onChange={e=>e.target.value&&patch(w.id,{due:e.target.value},'Due date changed to '+fmt(e.target.value))}/></dd>
-        <dt>Urgent</dt><dd><label className="check"><input type="checkbox" checked={w.urgent} onChange={e=>patch(w.id,{urgent:e.target.checked})}/>Mark as urgent</label></dd>
-        {w.period&&<><dt>Period</dt><dd>{w.period}</dd></>}{w.ref&&<><dt>Reference</dt><dd>{w.ref}</dd></>}
-        {BILLING&&<><dt>Billing</dt><dd>{BILL[w.bill]}{w.inv&&`, on ${w.inv}`}</dd></>}
-        {BILLING&&manager&&w.bill!=='package'&&<><dt>Our fee (SAR)</dt><dd><input className="in" type="number" min="0" aria-label="Our fee in SAR" disabled={!!w.inv} value={w.fee||''} onChange={e=>patch(w.id,{fee:Math.max(0,+e.target.value)})}/></dd></>}
-        {w.gov>0&&<><dt>Government fee</dt><dd className="num">{sar(w.gov)}</dd></>}<dt>ERPNext task</dt><dd className="num mut">{w.id}</dd></dl>}
-      {tab==='time'&&<TimeTab w={w}/>}
-      {tab==='log'&&<><form className="col" style={{paddingTop:14,gap:8}} onSubmit={e=>{e.preventDefault();if(note.trim()){patch(w.id,{},note.trim());setNote('')}}}><textarea className="in" rows="2" aria-label="Comment" placeholder="Write a comment" value={note} onChange={e=>setNote(e.target.value)}/><div><button className="btn subtle" disabled={!note.trim()}>Add comment</button></div></form>
+      {now==='main'&&<>
+        {o&&<div className="notice row wrap"><span className="grow">{forMe?`${userOf(o.from).name} asked you to take this${o.note?': '+o.note:'.'}`:`Waiting for ${userOf(o.to).name} to accept${o.note?': '+o.note:'.'}`}</span>{!forMe&&(manager||o.from===me.id)&&<Button label="Take back" onClick={()=>release(w,'Took back the request','Request taken back')}/>}</div>}
+        <section className="next"><div><h2>{st.name}</h2><p className="mut sm">{fin?'Finished'+(w.ref?`, reference ${w.ref}`:''):`Step ${i+1} of ${f.stages.length}`+(st.on!=='us'?`, waiting on ${ON[st.on].toLowerCase()}`:`, with ${userOf(turn(w,flows)).name}`)}</p><p className="mut sm around">{[i>0&&'Before: '+f.stages[i-1].name,nxt&&'After: '+nxt.name].filter(Boolean).join('. ')}</p></div>
+          {st.rule==='docs'&&<div className="row wrap"><span className="grow">{missing(w).length?`${missing(w).length} of ${w.docs.length} documents missing`:'All documents are in'}</span><Button label="Open documents" onClick={()=>setTab('docs')}/>{missing(w).length>0&&<Button label="Write request" iconLeft="copy" onClick={()=>setPop('ask')}/>}</div>}
+          {st.rule==='approval'&&<label className="check"><input type="checkbox" disabled={!edit} checked={w.approved} onChange={e=>patch(w.id,{approved:e.target.checked},e.target.checked?'Recorded client approval':'Removed client approval')}/>The client has approved this</label>}
+          {st.rule==='ref'&&!fin&&<Field label="Reference number from the portal"><input className="in" disabled={!edit} value={w.ref} onChange={e=>patch(w.id,{ref:e.target.value})}/></Field>}
+          {st.rule==='fee'&&<Field label="Government fee (SAR)"><input className="in" type="number" min="0" inputMode="decimal" disabled={!edit} value={w.gov||''} onChange={e=>patch(w.id,{gov:Math.max(0,+e.target.value)})}/></Field>}
+          {ret!==null&&<Field label="What needs to be fixed?"><textarea className="in" rows="2" autoFocus value={ret} onChange={e=>setRet(e.target.value)}/></Field>}</section>
+        <dl className="dl facts"><dt>Assigned to</dt><dd className="row"><Avatar user={w.who}/><span className="grow">{userOf(w.who).name}</span>{!fin&&edit&&!forMe&&<Button iconLeft="swap" label="Transfer" onClick={()=>setPop('give')}/>}</dd>
+          <dt>Reviewer</dt><dd>{manager?<Select aria-label="Reviewer" value={w.rev} onChange={v=>v===w.who?say('The reviewer must be someone else'):patch(w.id,{rev:v},'Reviewer is now '+userOf(v).name)} options={USERS.map(u=>[u.id,u.name])}/>:userOf(w.rev).name}</dd>
+          <dt>Due date</dt><dd>{edit?<input className="in" type="date" aria-label="Due date" value={w.due} onChange={e=>e.target.value&&patch(w.id,{due:e.target.value},'Due date changed to '+fmt(e.target.value))}/>:fmt(w.due)}</dd>
+          <dt>Urgent</dt><dd><label className="check"><input type="checkbox" disabled={!edit} checked={w.urgent} onChange={e=>patch(w.id,{urgent:e.target.checked})}/>Mark as urgent</label></dd>
+          {w.period&&<><dt>Period</dt><dd>{w.period}</dd></>}{w.ref&&<><dt>Reference</dt><dd>{w.ref}</dd></>}{w.gov>0&&<><dt>Government fee</dt><dd className="num">{sar(w.gov)}</dd></>}
+          {BILLING&&<><dt>Billing</dt><dd>{BILL[w.bill]}{w.inv&&`, on ${w.inv}`}</dd></>}
+          {BILLING&&manager&&w.bill!=='package'&&<><dt>Our fee (SAR)</dt><dd><input className="in" type="number" min="0" aria-label="Our fee in SAR" disabled={!!w.inv} value={w.fee||''} onChange={e=>patch(w.id,{fee:Math.max(0,+e.target.value)})}/></dd></>}
+          <dt>ERPNext task</dt><dd className="num mut">{w.id}</dd></dl></>}
+      {now==='docs'&&<>{missing(w).length>0&&<div className="row" style={{paddingBottom:8}}><span className="grow mut">{missing(w).length} missing</span><Button label="Write request" iconLeft="copy" onClick={()=>setPop('ask')}/></div>}{w.docs.map((d,n)=><div className="doc" key={n}><span className="grow">{d.n}{d.src==='portal'&&<><br/><span className="mut sm">We can fetch this from the portal</span></>}</span><Select aria-label={'Status of '+d.n} value={d.st} onChange={v=>setDoc(n,v)} options={['Pending','Partial','Received','Not required']}/></div>)}</>}
+      {now==='time'&&<TimeTab w={w}/>}
+      {now==='log'&&<><form className="col" style={{gap:8}} onSubmit={e=>{e.preventDefault();if(note.trim()){patch(w.id,{},note.trim());setNote('')}}}><textarea className="in" rows="2" aria-label="Comment" placeholder="Write a comment" value={note} onChange={e=>setNote(e.target.value)}/><div><button className="btn subtle" disabled={!note.trim()}>Add comment</button></div></form>
         <ul className="logl" style={{marginTop:8}}>{[...w.log].reverse().map((l,n)=><li key={n}><Avatar user={l.u}/><div><p>{l.x}</p><p className="mut sm">{userOf(l.u).name}, {fmt(l.d)}</p></div></li>)}</ul></>}
-    </div>
-    {ask&&<Request w={w} onClose={()=>setAsk(false)}/>}
-  </Dialog>;
+      {now==='client'&&x&&<><Contact x={x}/><div style={{paddingTop:16}}><Button label="Open client page" onClick={()=>go('clients',x.id)}/></div></>}
+      {now==='logins'&&x&&<Logins x={x}/>}
+    </div></div>
+    <div className="dfoot">{forMe?<><span className="grow"/><Button size="md" label="Decline" onClick={()=>setPop('no')}/><Button size="md" variant="solid" label="Accept" onClick={()=>accept([w.id])}/></>
+      :<>{i>0&&st.rule!=='review'&&edit&&<Button size="md" variant="ghost" label="Go back" onClick={()=>move(w,f.stages[i-1].k)}/>}<span className="grow mut sm">{why}</span>
+      {fin?<Button size="md" label="Close" onClick={close}/>:st.rule==='review'?!why&&(ret===null?<><Button size="md" label="Send back" onClick={()=>{setTab('main');setRet('')}}/><Button size="md" variant="solid" label="Approve" onClick={()=>move(w,nxt.k,'Approved the review')}/></>:<><Button size="md" label="Cancel" onClick={()=>setRet(null)}/><Button size="md" variant="solid" label="Send back" disabled={!ret.trim()} onClick={()=>{move(w,f.stages[Math.max(0,i-1)].k,'Sent back: '+ret.trim());setRet(null)}}/></>)
+        :<Button size="md" variant="solid" disabled={!!why} label={i+1===f.stages.length-1?`Finish: ${nxt.name.toLowerCase()}`:`Next: ${nxt.name}`} onClick={()=>move(w,nxt.k)}/>}</>}</div>
+    {pop==='ask'&&<Request w={w} onClose={()=>setPop('')}/>}{pop==='give'&&<Transfer w={w} onClose={()=>setPop('')}/>}{pop==='no'&&<Decline w={w} onClose={()=>setPop('')}/>}
+  </>;
 }
 function TimeTab({w}){
   const{patch,me}=useApp();const[h,setH]=useState('');const[n,setN]=useState('');
-  return <><form className="row wrap" style={{paddingTop:14}} onSubmit={e=>{e.preventDefault();if(+h>0){patch(w.id,{time:[...w.time,{u:me.id,h:+h,d:TODAY,n:n.trim()||'Work'}]});setH('');setN('')}}}><input className="in" style={{width:80}} type="number" min="0.25" step="0.25" aria-label="Hours" placeholder="Hours" value={h} onChange={e=>setH(e.target.value)}/><input className="in grow" style={{width:'auto'}} aria-label="What you did" placeholder="What you did" value={n} onChange={e=>setN(e.target.value)}/><button className="btn subtle" disabled={!(+h>0)}>Add time</button></form>
+  return <><form className="row wrap" onSubmit={e=>{e.preventDefault();if(+h>0){patch(w.id,{time:[...w.time,{u:me.id,h:+h,d:TODAY,n:n.trim()||'Work'}]});setH('');setN('')}}}><input className="in" style={{width:80}} type="number" min="0.25" step="0.25" aria-label="Hours" placeholder="Hours" value={h} onChange={e=>setH(e.target.value)}/><input className="in grow" style={{width:'auto'}} aria-label="What you did" placeholder="What you did" value={n} onChange={e=>setN(e.target.value)}/><button className="btn subtle" disabled={!(+h>0)}>Add time</button></form>
     <ul className="logl" style={{marginTop:8}}>{[...w.time].reverse().map((t,i)=><li key={i}><Avatar user={t.u}/><div><p><span className="med num">{t.h} h</span> {t.n}</p><p className="mut sm">{userOf(t.u).name}, {fmt(t.d)}</p></div></li>)}</ul>{!w.time.length&&<p className="mut" style={{paddingTop:12}}>No time recorded yet.</p>}</>;
 }
 // Turns the missing documents into a message to paste into WhatsApp or email.
@@ -652,21 +877,23 @@ function Request({w,onClose}){
   return <Dialog title="Request missing documents" onClose={onClose} footer={<><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" label="Copy message" onClick={copy}/></>}><textarea ref={ref} className="in" rows="15" aria-label="Message" value={t} onChange={e=>setT(e.target.value)}/></Dialog>;
 }
 function NewWork({preset,onClose}){
-  const{db,flows,createWork,manager,me,route}=useApp();
-  const init=t=>{const cl=db.clients.find(x=>x.id===(preset.client||(db.clients[0]||{}).id));const pe=periodsFor(t,cl)[0]||'';return{type:t,client:cl?cl.id:'',period:pe,due:dueFor(t,pe),who:t==='gr'?'joseph':cl?cl.owner:me.id,subject:'',fee:0}};
-  const[o,setO]=useState(()=>init(preset.type||'vat'));const set=ch=>setO({...o,...ch});
-  const cl=db.clients.find(x=>x.id===o.client),per=periodsFor(o.type,cl),named=!per.length;
-  const dup=!named&&db.work.some(w=>w.client===o.client&&w.type===o.type&&w.period===o.period);
-  const bad=!o.client?'Add a client in ERPNext first.':named&&!o.subject.trim()?'Give it a name.':dup?'This client already has this work for the same period.':'';
+  const{db,all,flows,kinds,createWork,manager,me,route}=useApp();
+  // Staff give new work to themselves unless they pick someone. Admin defaults to the usual person for that kind or client.
+  const whoFor=(t,x)=>!manager?me.id:flows[t].who||(x?x.owner:me.id);
+  const init=(t,id)=>{const x=db.clients.find(z=>z.id===id)||db.clients[0],pe=periodsFor(flows[t],x)[0]||'';return{type:t,client:x?x.id:'',period:pe,due:dueFor(flows[t],pe),who:whoFor(t,x),subject:'',fee:0}};
+  const[o,setO]=useState(()=>init(preset.type&&!flows[preset.type].off?preset.type:kinds[0][0],preset.client));const set=ch=>setO({...o,...ch});
+  const f=flows[o.type],cl=db.clients.find(x=>x.id===o.client),per=periodsFor(f,cl),named=!per.length;
+  const dup=!named&&all.work.some(w=>w.client===o.client&&w.type===o.type&&w.period===o.period);
+  const bad=!o.client?'Add a client first.':named&&!o.subject.trim()?'Give it a name.':dup?'This client already has this work for the same period.':'';
   const save=()=>{const[w]=createWork([{...o,subject:o.subject.trim(),rev:o.who==='huda'?'nadia':'huda'}]);onClose();go(route.page,route.id,w.id)};
-  return <Dialog title="New work" onClose={onClose} footer={<><span className="grow mut sm" style={{alignSelf:'center'}}>{bad}</span><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" label="Create" disabled={!!bad} onClick={save}/></>}>
-    <div className="pick" role="group" aria-label="Kind of work">{Object.entries(flows).map(([k,f])=><button type="button" key={k} aria-pressed={o.type===k} onClick={()=>{const n=init(k),x=db.clients.find(z=>z.id===o.client);const pe=periodsFor(k,x)[0]||'';setO({...n,client:o.client,period:pe,due:dueFor(k,pe),who:k==='gr'?'joseph':x?x.owner:me.id})}}><Tile type={k} name={f.icon} small/>{f.name}</button>)}</div>
-    <Field label="Client"><Select value={o.client} onChange={v=>{const x=db.clients.find(z=>z.id===v),pe=periodsFor(o.type,x)[0]||'';set({client:v,period:pe,due:dueFor(o.type,pe),who:o.type==='gr'?'joseph':x.owner})}} options={db.clients.map(x=>[x.id,x.name])}/></Field>
+  return <Dialog title="New work" className="modal broad" onClose={onClose} footer={<><span className="grow mut sm" style={{alignSelf:'center'}}>{bad||(o.who!==me.id?userOf(o.who).name+' will be asked to accept it.':'')}</span><Button size="md" label="Cancel" onClick={onClose}/><Button size="md" variant="solid" label="Create" disabled={!!bad} onClick={save}/></>}>
+    <div className="pick" role="group" aria-label="Kind of work">{kinds.map(([k,z])=><button type="button" key={k} aria-pressed={o.type===k} onClick={()=>setO(init(k,o.client))}><Tile f={z} small/>{z.name}</button>)}</div>
+    <div className="two"><Field label="Client"><Select value={o.client} onChange={v=>setO({...init(o.type,v),subject:o.subject})} options={db.clients.map(x=>[x.id,x.name])}/></Field>
     {named?<Field label={o.type==='gr'?'Service and employee':'What needs doing'}><input className="in" value={o.subject} placeholder={o.type==='gr'?'Iqama renewal, employee name':''} onChange={e=>set({subject:e.target.value})}/></Field>
-      :<Field label="Period"><Select value={o.period} onChange={v=>set({period:v,due:dueFor(o.type,v)})} options={per}/></Field>}
-    <div className="two"><Field label="Assigned to"><Select value={o.who} onChange={v=>set({who:v})} options={USERS.map(u=>[u.id,u.name])}/></Field><Field label="Due date"><input className="in" type="date" value={o.due} onChange={e=>e.target.value&&set({due:e.target.value})}/></Field></div>
-    {BILLING&&manager&&flows[o.type].bill!=='package'&&<Field label="Our fee before VAT (SAR)"><input className="in" type="number" min="0" value={o.fee||''} onChange={e=>set({fee:Math.max(0,+e.target.value)})}/></Field>}
-    <p className="mut sm">{flows[o.type].stages.map(x=>x.name).join(' → ')}</p>
+      :<Field label="Period"><Select value={o.period} onChange={v=>set({period:v,due:dueFor(f,v)})} options={per}/></Field>}
+    <Field label="Assigned to"><Select value={o.who} onChange={v=>set({who:v})} options={USERS.map(u=>[u.id,u.id===me.id?u.name+' (you)':u.name])}/></Field><Field label="Due date"><input className="in" type="date" value={o.due} onChange={e=>e.target.value&&set({due:e.target.value})}/></Field></div>
+    {BILLING&&manager&&f.bill!=='package'&&<Field label="Our fee before VAT (SAR)"><input className="in" type="number" min="0" value={o.fee||''} onChange={e=>set({fee:Math.max(0,+e.target.value)})}/></Field>}
+    <p className="mut sm">{f.stages.map(x=>x.name).join(' → ')}</p>
   </Dialog>;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
